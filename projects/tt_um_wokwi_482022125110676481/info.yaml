@@ -1,12 +1,12 @@
 # Tiny Tapeout project information (Wokwi project)
 project:
-  wokwi_id: "476576915504391169" # Set this to the ID of your Wokwi project (the number from the project's URL)
-  title: "placeholder" # Project title
-  author: "Caleb" # Your name
-  discord: "" # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description: "placeholder" # One line description of what your project does
+  wokwi_id: "482022125110676481" # Set this to the ID of your Wokwi project (the number from the project's URL)
+  title: "uart shift register copy" # Project title
+  author: "Caleb Huaxi" # Your name
+  discord: "benzenering_" # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  description: "Copy of the uart shift register available use the input pins to output asci to a serial monitior" # One line description of what your project does
   language: "Wokwi" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz: 0 # Clock frequency in Hz (or 0 if not applicable)
+  clock_hz: 300 # Clock frequency in Hz (or 0 if not applicable)
 
   # How many tiles your design occupies? A single tile is about 340x160 uM.
   tiles: "1x1" # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 3x4 or 4x4
@@ -16,23 +16,23 @@ project:
 pinout:
   # Inputs
   ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
+  ui[1]: "bit0"
+  ui[2]: "bit1"
+  ui[3]: "bit2"
+  ui[4]: "bit3"
+  ui[5]: "bit4"
+  ui[6]: "Tx"
+  ui[7]: "Enable"
 
   # Outputs
-  uo[0]: ""
+  uo[0]: "clk"
   uo[1]: ""
   uo[2]: ""
   uo[3]: ""
   uo[4]: ""
   uo[5]: ""
   uo[6]: ""
-  uo[7]: ""
+  uo[7]: "serial output"
 
   # Bidirectional pins
   uio[0]: ""
