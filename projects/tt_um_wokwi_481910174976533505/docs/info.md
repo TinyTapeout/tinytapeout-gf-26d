@@ -1,6 +1,6 @@
 ## How it works
 
-This project is a tiny calculator that adds two numbers. You enter the first number, enter the second number, and then press **STEP** to watch the calculation happen a little at a time.
+This project is a tiny calculator that adds two linear 8-bit takum numbers. You enter the first number, enter the second number, and then press **STEP** to watch the calculation happen a little at a time.
 
 The numbers use **8-bit linear takum**, a number format that can represent fractions, negative numbers, and very large or small values using just eight bits.
 
