@@ -1,0 +1,58 @@
+# Tiny Tapeout project information
+project:
+  title:        "Le Poisson Steve"
+  author:       "Tan Yan Quan"
+  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  description:  "Eight-bar square-wave melody with switch-selectable semitone transposition and a seven-segment display"
+  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
+  clock_hz:     1000000
+
+  # How many tiles your design occupies? A single tile is about 340x160 uM.
+  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 3x4 or 4x4
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_le_poisson_steve"
+
+  # List your project's source files here.
+  # Source files must be in ./src and you must list each source file separately, one per line.
+  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  source_files:
+    - "project.v"
+    - "melody_core.v"
+    - "melody_score.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+pinout:
+  # Inputs
+  ui[0]: "Start (rising edge)"
+  ui[1]: "Double speed (sampled at start)"
+  ui[2]: "Transpose magnitude, 1 semitone"
+  ui[3]: "Transpose magnitude, 2 semitones"
+  ui[4]: "Transpose magnitude, 4 semitones"
+  ui[5]: "Transpose magnitude, 8 semitones"
+  ui[6]: "Transpose direction (0 up, 1 down)"
+  ui[7]: "Display (0 sounding note, 1 transpose magnitude)"
+
+  # Outputs
+  uo[0]: "Seven-segment A"
+  uo[1]: "Seven-segment B"
+  uo[2]: "Seven-segment C"
+  uo[3]: "Seven-segment D"
+  uo[4]: "Seven-segment E"
+  uo[5]: "Seven-segment F"
+  uo[6]: "Seven-segment G"
+  uo[7]: "Mono square-wave audio"
+
+  # Bidirectional pins
+  uio[0]: ""
+  uio[1]: ""
+  uio[2]: ""
+  uio[3]: ""
+  uio[4]: ""
+  uio[5]: ""
+  uio[6]: ""
+  uio[7]: ""
+
+# Do not change!
+yaml_version: 6
