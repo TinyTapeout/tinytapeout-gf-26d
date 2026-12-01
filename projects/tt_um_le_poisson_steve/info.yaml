@@ -1,0 +1,59 @@
+# Tiny Tapeout project information
+project:
+  title:        "Le Poisson Steve"
+  author:       "Tan Yan Quan"
+  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  description:  "Built-in Le Poisson Steve melody and 63 additional song slots on an optional Tiny Tapeout QSPI Pmod"
+  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
+  clock_hz:     1000000
+
+  # How many tiles your design occupies? A single tile is about 340x160 uM.
+  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 3x4 or 4x4
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_le_poisson_steve"
+
+  # List your project's source files here.
+  # Source files must be in ./src and you must list each source file separately, one per line.
+  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  source_files:
+    - "project.v"
+    - "ttgf_le_poisson_steve_art.v"
+    - "flash_player.v"
+    - "steve_rom.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+pinout:
+  # Inputs
+  ui[0]: "Start (rising edge)"
+  ui[1]: "Double speed (sampled at start)"
+  ui[2]: "Song number, bit 0"
+  ui[3]: "Song number, bit 1"
+  ui[4]: "Song number, bit 2"
+  ui[5]: "Song number, bit 3"
+  ui[6]: "Song number, bit 4"
+  ui[7]: "Song number, bit 5"
+
+  # Outputs
+  uo[0]: "Seven-segment A"
+  uo[1]: "Seven-segment B"
+  uo[2]: "Seven-segment C"
+  uo[3]: "Seven-segment D"
+  uo[4]: "Seven-segment E"
+  uo[5]: "Seven-segment F"
+  uo[6]: "Seven-segment G"
+  uo[7]: "Mono square-wave audio"
+
+  # Bidirectional pins
+  uio[0]: "Flash chip select (active low)"
+  uio[1]: "SPI MOSI (IO0)"
+  uio[2]: "SPI MISO (IO1)"
+  uio[3]: "SPI clock"
+  uio[4]: "Flash IO2 / WP, held high"
+  uio[5]: "Flash IO3 / HOLD, held high"
+  uio[6]: "PSRAM A chip select, held high"
+  uio[7]: "PSRAM B chip select, held high"
+
+# Do not change!
+yaml_version: 6
