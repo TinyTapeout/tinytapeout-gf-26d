@@ -9,12 +9,12 @@ You can also include images in this folder and reference them in the markdown. E
 
 ## How it works
 
-Explain how your project works
+Pass in a 4-bit value (0x0 to 0xF) into the PRESENT Sbox and it'll display the output value in a 7-segment display.
 
 ## How to test
 
-Explain how to use your project
+Run through all the 4-bit value (only the first 4 bits of the input are used) and check that the display is showing the correct value.
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+Nil
