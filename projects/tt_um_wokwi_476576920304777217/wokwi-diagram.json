@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "author": "Kiran Ratheesh",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-dip-switch-8",
+      "id": "sw1",
+      "top": -176.5,
+      "left": -324.9,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-clock-generator",
+      "id": "clock1",
+      "top": -355.2,
+      "left": -345.6,
+      "attrs": { "frequency": "10000" }
+    },
+    { "type": "wokwi-gnd", "id": "pwr1", "top": -105.6, "left": 873, "attrs": {} },
+    { "type": "wokwi-vcc", "id": "pwr2", "top": -229.64, "left": -345.6, "attrs": {} },
+    {
+      "type": "wokwi-7segment",
+      "id": "sevseg1",
+      "top": -212.04,
+      "left": 859.48,
+      "attrs": { "common": "cathode" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw2",
+      "top": -370,
+      "left": -265.7,
+      "attrs": { "value": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -349,
+      "left": -211.2,
+      "attrs": { "color": "grey", "label": "Step", "bounce": "0", "key": "s" }
+    },
+    { "type": "wokwi-vcc", "id": "pwr3", "top": -373.64, "left": -124.8, "attrs": {} },
+    {
+      "type": "board-tt-block-input",
+      "id": "ttin1",
+      "top": -228.13,
+      "left": -225.6,
+      "attrs": { "verilogRole": "input" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": -301,
+      "left": -364.8,
+      "attrs": { "color": "grey", "label": "RESET", "bounce": "0", "key": "r" }
+    },
+    { "type": "wokwi-gnd", "id": "gnd1", "top": -259.2, "left": -394.2, "attrs": {} },
+    {
+      "type": "board-tt-block-output",
+      "id": "ttout1",
+      "top": -237.73,
+      "left": 667.2,
+      "attrs": { "verilogRole": "output" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -293.65,
+      "left": -441.6,
+      "attrs": { "value": "1000" }
+    },
+    { "type": "wokwi-vcc", "id": "pwr4", "top": -325.64, "left": -460.8, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "text2",
+      "top": -96,
+      "left": -374.4,
+      "attrs": { "text": "2. Change input values" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text3",
+      "top": -288,
+      "left": -192,
+      "attrs": { "text": "3. Tap to advance clock" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text4",
+      "top": -432,
+      "left": -460.8,
+      "attrs": { "text": "1. Simulate with the green ▶ button" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text5",
+      "top": -297.6,
+      "left": 681.6,
+      "attrs": { "text": "4. Watch the outputs changing" }
+    },
+    { "type": "wokwi-gate-and-2", "id": "and3", "top": -268.8, "left": 240, "attrs": {} },
+    { "type": "wokwi-gate-or-2", "id": "or2", "top": -240, "left": 384, "attrs": {} },
+    { "type": "wokwi-gate-and-2", "id": "and4", "top": -201.6, "left": 240, "attrs": {} },
+    { "type": "wokwi-gate-not", "id": "not1", "top": -259.2, "left": 57.6, "attrs": {} },
+    { "type": "wokwi-gate-and-2", "id": "and5", "top": -153.6, "left": 240, "attrs": {} },
+    { "type": "wokwi-gate-or-2", "id": "or3", "top": -124.8, "left": 384, "attrs": {} },
+    { "type": "wokwi-gate-and-2", "id": "and6", "top": -86.4, "left": 240, "attrs": {} },
+    { "type": "wokwi-gate-not", "id": "not2", "top": -144, "left": 57.6, "attrs": {} },
+    { "type": "wokwi-mux-2", "id": "mux1", "top": -172.8, "left": 518.4, "attrs": {} }
+  ],
+  "connections": [
+    [ "pwr2:VCC", "sw1:8a", "red", [ "v0" ] ],
+    [ "pwr2:VCC", "sw1:7a", "red", [ "v0" ] ],
+    [ "pwr2:VCC", "sw1:6a", "red", [ "v0" ] ],
+    [ "pwr2:VCC", "sw1:5a", "red", [ "v0" ] ],
+    [ "pwr2:VCC", "sw1:4a", "red", [ "v0" ] ],
+    [ "pwr2:VCC", "sw1:1a", "red", [ "v0" ] ],
+    [ "pwr2:VCC", "sw1:2a", "red", [ "v0" ] ],
+    [ "pwr2:VCC", "sw1:3a", "red", [ "v0" ] ],
+    [ "ttout1:EXTOUT0", "sevseg1:A", "green", [ "h21.01", "v-28.8", "h96" ] ],
+    [ "ttout1:EXTOUT1", "sevseg1:B", "green", [ "h11.41", "v-48", "h122.99", "v41.34" ] ],
+    [
+      "ttout1:EXTOUT2",
+      "sevseg1:C",
+      "green",
+      [ "h30.61", "v-38.4", "h115.2", "v105.6", "h-28.8" ]
+    ],
+    [ "ttout1:EXTOUT3", "sevseg1:D", "green", [ "h57.6", "v57.6", "h48" ] ],
+    [ "sevseg1:E", "ttout1:EXTOUT4", "green", [ "v9.6", "h-48", "v-38.4" ] ],
+    [ "ttout1:EXTOUT5", "sevseg1:F", "green", [ "h69.01", "v-57.6", "h28.8" ] ],
+    [ "ttout1:EXTOUT6", "sevseg1:G", "green", [ "h78.61", "v-57.6" ] ],
+    [ "ttout1:EXTOUT7", "sevseg1:DP", "green", [ "v28.8", "h136.21" ] ],
+    [ "pwr1:GND", "sevseg1:COM.1", "black", [ "v0" ] ],
+    [ "sw2:1", "clock1:CLK", "blue", [ "h-19.2", "v-57.6" ] ],
+    [ "sw1:1b", "ttin1:EXTIN0", "green", [ "h0" ] ],
+    [ "sw1:2b", "ttin1:EXTIN1", "green", [ "h0" ] ],
+    [ "ttin1:EXTIN2", "sw1:3b", "green", [ "h0" ] ],
+    [ "ttin1:EXTIN3", "sw1:4b", "green", [ "h0" ] ],
+    [ "sw1:5b", "ttin1:EXTIN4", "green", [ "h0" ] ],
+    [ "ttin1:EXTIN5", "sw1:6b", "green", [ "h0" ] ],
+    [ "sw1:7b", "ttin1:EXTIN6", "green", [ "h0" ] ],
+    [ "sw1:8b", "ttin1:EXTIN7", "green", [ "v0" ] ],
+    [ "sw2:2", "ttin1:EXTCLK", "blue", [ "v0" ] ],
+    [ "btn1:1.l", "sw2:3", "blue", [ "h0" ] ],
+    [ "pwr3:VCC", "btn1:2.r", "red", [ "v0" ] ],
+    [ "btn2:2.l", "gnd1:GND", "black", [ "h0" ] ],
+    [ "ttin1:EXTRST_N", "btn2:1.r", "orange", [ "h-38.4", "v-96" ] ],
+    [ "btn2:1.l", "r1:2", "green", [ "h0" ] ],
+    [ "pwr4:VCC", "r1:1", "red", [ "v0" ] ],
+    [ "and3:OUT", "or2:A", "green", [ "v0" ] ],
+    [ "and4:OUT", "or2:B", "green", [ "v0" ] ],
+    [ "not1:OUT", "and3:B", "green", [ "v0" ] ],
+    [ "not1:IN", "and4:B", "green", [ "v0" ] ],
+    [ "and5:OUT", "or3:A", "green", [ "v0" ] ],
+    [ "and6:OUT", "or3:B", "green", [ "v0" ] ],
+    [ "not2:OUT", "and5:B", "green", [ "v0" ] ],
+    [ "not2:IN", "and6:B", "green", [ "v0" ] ],
+    [ "ttin1:IN6", "not1:IN", "green", [ "h144", "v-115.2" ] ],
+    [ "ttin1:IN0", "and3:A", "green", [ "h134.4", "v-76.8" ] ],
+    [ "ttin1:IN1", "and4:A", "green", [ "h172.8", "v-19.2" ] ],
+    [ "ttin1:IN2", "and5:A", "green", [ "h0" ] ],
+    [ "ttin1:IN3", "and6:A", "green", [ "h345.6", "v86.4" ] ],
+    [ "or2:OUT", "mux1:A", "green", [ "v0" ] ],
+    [ "or3:OUT", "mux1:B", "green", [ "v0" ] ],
+    [ "ttin1:IN6", "not2:IN", "green", [ "h134.4", "v19.2" ] ],
+    [ "ttin1:IN7", "mux1:SEL", "green", [ "h144", "v86.4", "h547.2" ] ],
+    [ "mux1:OUT", "ttout1:OUT6", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
