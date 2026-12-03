@@ -2,9 +2,9 @@ VERSION 5.7 ;
   NOWIREEXTENSIONATPIN ON ;
   DIVIDERCHAR "/" ;
   BUSBITCHARS "[]" ;
-MACRO tt_um_le_poisson_steve
+MACRO tt_um_tanyanquan_le_poisson_steve
   CLASS BLOCK ;
-  FOREIGN tt_um_le_poisson_steve ;
+  FOREIGN tt_um_tanyanquan_le_poisson_steve ;
   ORIGIN 0.000 0.000 ;
   SIZE 346.640 BY 160.720 ;
   PIN VGND
@@ -628,6 +628,6 @@ MACRO tt_um_le_poisson_steve
         RECT 331.740 20.250 332.840 157.400 ;
         RECT 335.040 20.250 338.660 157.400 ;
   END
-END tt_um_le_poisson_steve
+END tt_um_tanyanquan_le_poisson_steve
 END LIBRARY
 
