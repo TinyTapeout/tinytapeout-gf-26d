@@ -5,49 +5,48 @@
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-      827        - wires
-      862        - wire bits
-      132        - public wires
-      167        - public wire bits
+      890        - wires
+      925        - wire bits
+      130        - public wires
+      165        - public wire bits
         8        - ports
        43        - port bits
-      844 1.97E+04 cells
-       12  210.739   gf180mcu_fd_sc_mcu7t5v0__and2_1
-        3   65.856   gf180mcu_fd_sc_mcu7t5v0__and3_1
-        7   169.03   gf180mcu_fd_sc_mcu7t5v0__and4_1
-       31  680.512   gf180mcu_fd_sc_mcu7t5v0__aoi211_1
-       57    1E+03   gf180mcu_fd_sc_mcu7t5v0__aoi21_1
-        6  144.883   gf180mcu_fd_sc_mcu7t5v0__aoi221_1
+      907 2.09E+04 cells
+       17  298.547   gf180mcu_fd_sc_mcu7t5v0__and2_1
+       10   219.52   gf180mcu_fd_sc_mcu7t5v0__and3_1
+       15  362.208   gf180mcu_fd_sc_mcu7t5v0__and4_1
+       41  900.032   gf180mcu_fd_sc_mcu7t5v0__aoi211_1
+       54  948.326   gf180mcu_fd_sc_mcu7t5v0__aoi21_1
+        5  120.736   gf180mcu_fd_sc_mcu7t5v0__aoi221_1
         6  184.397   gf180mcu_fd_sc_mcu7t5v0__aoi222_1
-       25   493.92   gf180mcu_fd_sc_mcu7t5v0__aoi22_1
+       29  572.947   gf180mcu_fd_sc_mcu7t5v0__aoi22_1
        11  144.883   gf180mcu_fd_sc_mcu7t5v0__buf_1
-       78  684.902   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
-      122 7.77E+03   gf180mcu_fd_sc_mcu7t5v0__dffq_1
-        1   32.928   gf180mcu_fd_sc_mcu7t5v0__mux2_2
-       91  998.816   gf180mcu_fd_sc_mcu7t5v0__nand2_1
-       38  583.923   gf180mcu_fd_sc_mcu7t5v0__nand3_1
-       16  316.109   gf180mcu_fd_sc_mcu7t5v0__nand4_1
-      104 1.37E+03   gf180mcu_fd_sc_mcu7t5v0__nor2_1
-       27  474.163   gf180mcu_fd_sc_mcu7t5v0__nor3_1
-       18  395.136   gf180mcu_fd_sc_mcu7t5v0__nor4_1
-       34  746.368   gf180mcu_fd_sc_mcu7t5v0__oai211_1
-       53  930.765   gf180mcu_fd_sc_mcu7t5v0__oai21_1
+       92  807.834   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+      127 8.08E+03   gf180mcu_fd_sc_mcu7t5v0__dffq_1
+        4  131.712   gf180mcu_fd_sc_mcu7t5v0__mux2_2
+      130  1426.88   gf180mcu_fd_sc_mcu7t5v0__nand2_1
+       49  752.954   gf180mcu_fd_sc_mcu7t5v0__nand3_1
+       14  276.595   gf180mcu_fd_sc_mcu7t5v0__nand4_1
+       90 1.19E+03   gf180mcu_fd_sc_mcu7t5v0__nor2_1
+        3   92.198   gf180mcu_fd_sc_mcu7t5v0__nor3_2
+        3  118.541   gf180mcu_fd_sc_mcu7t5v0__nor4_2
+       31  680.512   gf180mcu_fd_sc_mcu7t5v0__oai211_1
+       56   983.45   gf180mcu_fd_sc_mcu7t5v0__oai21_1
         7  184.397   gf180mcu_fd_sc_mcu7t5v0__oai221_1
-       17  373.184   gf180mcu_fd_sc_mcu7t5v0__oai22_1
-       11  265.619   gf180mcu_fd_sc_mcu7t5v0__oai31_1
-       10  263.424   gf180mcu_fd_sc_mcu7t5v0__oai32_1
+       16  351.232   gf180mcu_fd_sc_mcu7t5v0__oai22_1
+       12  289.766   gf180mcu_fd_sc_mcu7t5v0__oai31_1
+        8  210.739   gf180mcu_fd_sc_mcu7t5v0__oai32_1
        27  474.163   gf180mcu_fd_sc_mcu7t5v0__or2_1
-        8  175.616   gf180mcu_fd_sc_mcu7t5v0__or3_1
-        2   52.685   gf180mcu_fd_sc_mcu7t5v0__or4_1
+       15   329.28   gf180mcu_fd_sc_mcu7t5v0__or3_1
+       13  342.451   gf180mcu_fd_sc_mcu7t5v0__or4_1
         4   35.123   gf180mcu_fd_sc_mcu7t5v0__tieh
         2   17.562   gf180mcu_fd_sc_mcu7t5v0__tiel
-        5  142.688   gf180mcu_fd_sc_mcu7t5v0__xnor2_1
-        9  237.082   gf180mcu_fd_sc_mcu7t5v0__xor2_1
-        1    50.49   gf180mcu_fd_sc_mcu7t5v0__xor3_1
+        3   85.613   gf180mcu_fd_sc_mcu7t5v0__xnor2_1
+       12  316.109   gf180mcu_fd_sc_mcu7t5v0__xor2_1
         1        -   ttgf_le_poisson_steve_art
 
    Area for cell type \ttgf_le_poisson_steve_art is unknown!
 
-   Chip area for module '\tt_um_tanyanquan_le_poisson_steve': 19666.796800
-     of which used for sequential elements: 7766.617600 (39.49%)
+   Chip area for module '\tt_um_tanyanquan_le_poisson_steve': 20929.036800
+     of which used for sequential elements: 8084.921600 (38.63%)
 
