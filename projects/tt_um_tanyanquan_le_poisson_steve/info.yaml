@@ -3,7 +3,7 @@ project:
   title:        "Le Poisson Steve"
   author:       "Tan Yan Quan"
   discord:      "mr_wakyu"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  "16 MHz square-wave melody player with optional QSPI scores and full-range PWM audio"
+  description:  "16 MHz square-wave melody player with QSPI, PWM audio and optional ST7735S aquarium"
   language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
   clock_hz:     16000000
 
@@ -19,6 +19,7 @@ project:
   source_files:
     - "project.v"
     - "ttgf_le_poisson_steve_art.v"
+    - "aquarium.v"
     - "flash_player.v"
     - "steve_rom.v"
 
@@ -26,7 +27,7 @@ project:
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: "Start (rising edge)"
+  ui[0]: "Start on rising edge, hold to loop"
   ui[1]: "Low 1x / 100 kHz, high 2x / 200 kHz"
   ui[2]: "Start slot, bit 0"
   ui[3]: "Start slot, bit 1"
@@ -36,14 +37,14 @@ pinout:
   ui[7]: "Start slot, bit 5"
 
   # Outputs
-  uo[0]: "Seven-segment A"
-  uo[1]: "Seven-segment B"
-  uo[2]: "Seven-segment C"
-  uo[3]: "Seven-segment D"
+  uo[0]: "Seven-segment A / TFT CS#"
+  uo[1]: "Seven-segment B / TFT MOSI"
+  uo[2]: "Seven-segment C / TFT D/C"
+  uo[3]: "Seven-segment D / TFT SCK"
   uo[4]: "Seven-segment E"
   uo[5]: "Seven-segment F"
-  uo[6]: "Seven-segment G"
-  uo[7]: "Mono audio / decimal point"
+  uo[6]: "Seven-segment G / TFT reset#"
+  uo[7]: "Audio / DP, reset# in 0xAA/AC"
 
   # Bidirectional pins
   uio[0]: "Flash chip select (active low)"
@@ -53,7 +54,7 @@ pinout:
   uio[4]: "Flash IO2 / WP, held high"
   uio[5]: "Flash IO3 / HOLD, held high"
   uio[6]: "PSRAM A chip select, held high"
-  uio[7]: "PSRAM B chip select, held high"
+  uio[7]: "PSRAM B CS# high, audio in 0xAA"
 
 # Do not change!
 yaml_version: 6
