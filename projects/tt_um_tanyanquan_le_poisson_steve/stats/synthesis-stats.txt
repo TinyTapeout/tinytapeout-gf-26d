@@ -1,52 +1,54 @@
-142. Printing statistics.
+183. Printing statistics.
 
 === tt_um_tanyanquan_le_poisson_steve ===
 
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-      863        - wires
-      898        - wire bits
-      129        - public wires
-      164        - public wire bits
+     1400        - wires
+     1435        - wire bits
+      176        - public wires
+      211        - public wire bits
         8        - ports
        43        - port bits
-      880 2.06E+04 cells
-       18  316.109   gf180mcu_fd_sc_mcu7t5v0__and2_1
-       10   219.52   gf180mcu_fd_sc_mcu7t5v0__and3_1
-       19  458.797   gf180mcu_fd_sc_mcu7t5v0__and4_1
-       36  790.272   gf180mcu_fd_sc_mcu7t5v0__aoi211_1
-       50   878.08   gf180mcu_fd_sc_mcu7t5v0__aoi21_1
-        6  144.883   gf180mcu_fd_sc_mcu7t5v0__aoi221_1
-        6  184.397   gf180mcu_fd_sc_mcu7t5v0__aoi222_1
-       29  572.947   gf180mcu_fd_sc_mcu7t5v0__aoi22_1
-       11  144.883   gf180mcu_fd_sc_mcu7t5v0__buf_1
-       95  834.176   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
-      126 8.02E+03   gf180mcu_fd_sc_mcu7t5v0__dffq_1
-        4  131.712   gf180mcu_fd_sc_mcu7t5v0__mux2_2
-       94 1.03E+03   gf180mcu_fd_sc_mcu7t5v0__nand2_1
-       49  752.954   gf180mcu_fd_sc_mcu7t5v0__nand3_1
-       18  355.622   gf180mcu_fd_sc_mcu7t5v0__nand4_1
-       93 1.22E+03   gf180mcu_fd_sc_mcu7t5v0__nor2_1
-        3   92.198   gf180mcu_fd_sc_mcu7t5v0__nor3_2
-        1   39.514   gf180mcu_fd_sc_mcu7t5v0__nor4_2
-       42  921.984   gf180mcu_fd_sc_mcu7t5v0__oai211_1
-       62 1.09E+03   gf180mcu_fd_sc_mcu7t5v0__oai21_1
-        6  158.054   gf180mcu_fd_sc_mcu7t5v0__oai221_1
-       14  307.328   gf180mcu_fd_sc_mcu7t5v0__oai22_1
-       13  313.914   gf180mcu_fd_sc_mcu7t5v0__oai31_1
-        6  158.054   gf180mcu_fd_sc_mcu7t5v0__oai32_1
-       21  368.794   gf180mcu_fd_sc_mcu7t5v0__or2_1
-       13  285.376   gf180mcu_fd_sc_mcu7t5v0__or3_1
-        8  210.739   gf180mcu_fd_sc_mcu7t5v0__or4_1
-        4   35.123   gf180mcu_fd_sc_mcu7t5v0__tieh
+     1417 3.15E+04 cells
+       31   544.41   gf180mcu_fd_sc_mcu7t5v0__and2_1
+       21  460.992   gf180mcu_fd_sc_mcu7t5v0__and3_1
+       15  362.208   gf180mcu_fd_sc_mcu7t5v0__and4_1
+       48 1.05E+03   gf180mcu_fd_sc_mcu7t5v0__aoi211_1
+       99 1.74E+03   gf180mcu_fd_sc_mcu7t5v0__aoi21_1
+       13  313.914   gf180mcu_fd_sc_mcu7t5v0__aoi221_1
+        8  245.862   gf180mcu_fd_sc_mcu7t5v0__aoi222_1
+       30  592.704   gf180mcu_fd_sc_mcu7t5v0__aoi22_1
+       10  131.712   gf180mcu_fd_sc_mcu7t5v0__buf_1
+      134 1.18E+03   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+      166 1.06E+04   gf180mcu_fd_sc_mcu7t5v0__dffq_1
+        7  230.496   gf180mcu_fd_sc_mcu7t5v0__mux2_2
+      205  2250.08   gf180mcu_fd_sc_mcu7t5v0__nand2_1
+       52  799.053   gf180mcu_fd_sc_mcu7t5v0__nand3_1
+       34  671.731   gf180mcu_fd_sc_mcu7t5v0__nand4_1
+      184 2.42E+03   gf180mcu_fd_sc_mcu7t5v0__nor2_1
+        2   61.466   gf180mcu_fd_sc_mcu7t5v0__nor3_2
+        2   79.027   gf180mcu_fd_sc_mcu7t5v0__nor4_2
+       63 1.38E+03   gf180mcu_fd_sc_mcu7t5v0__oai211_1
+       75  1317.12   gf180mcu_fd_sc_mcu7t5v0__oai21_1
+       18  474.163   gf180mcu_fd_sc_mcu7t5v0__oai221_1
+       18  395.136   gf180mcu_fd_sc_mcu7t5v0__oai22_1
+       19  458.797   gf180mcu_fd_sc_mcu7t5v0__oai31_1
+       12  316.109   gf180mcu_fd_sc_mcu7t5v0__oai32_1
+       46  807.834   gf180mcu_fd_sc_mcu7t5v0__or2_1
+       15   329.28   gf180mcu_fd_sc_mcu7t5v0__or3_1
+       20  526.848   gf180mcu_fd_sc_mcu7t5v0__or4_1
+        3   26.342   gf180mcu_fd_sc_mcu7t5v0__tieh
         2   17.562   gf180mcu_fd_sc_mcu7t5v0__tiel
-        4   114.15   gf180mcu_fd_sc_mcu7t5v0__xnor2_1
-       16  421.478   gf180mcu_fd_sc_mcu7t5v0__xor2_1
+       20  570.752   gf180mcu_fd_sc_mcu7t5v0__xnor2_1
+        1   52.685   gf180mcu_fd_sc_mcu7t5v0__xnor3_1
+       42 1.11E+03   gf180mcu_fd_sc_mcu7t5v0__xor2_1
+        1    50.49   gf180mcu_fd_sc_mcu7t5v0__xor3_1
         1        -   ttgf_le_poisson_steve_art
 
    Area for cell type \ttgf_le_poisson_steve_art is unknown!
 
-   Chip area for module '\tt_um_tanyanquan_le_poisson_steve': 20595.366400
-     of which used for sequential elements: 8021.260800 (38.95%)
+   Chip area for module '\tt_um_tanyanquan_le_poisson_steve': 31536.243200
+     of which used for sequential elements: 10567.692800 (33.51%)
 
