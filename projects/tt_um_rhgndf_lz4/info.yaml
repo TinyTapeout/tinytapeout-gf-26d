@@ -1,0 +1,59 @@
+# Tiny Tapeout project information
+project:
+  title:        "LZ4 Block Compressor and Decompressor"
+  author:       "rhgndf"
+  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  description:  "Streaming LZ4 block codec using a quad-SPI PSRAM."
+  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
+  clock_hz:     50000000
+
+  # How many tiles your design occupies? A single tile is about 340x160 uM.
+  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 3x4 or 4x4
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_rhgndf_lz4"
+
+  # List your project's source files here.
+  # Source files must be in ./src and you must list each source file separately, one per line.
+  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  source_files:
+    - "project.v"
+    - "spi_slave.v"
+    - "psram_quad.v"
+    - "lz4_engine.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+pinout:
+  # Inputs
+  ui[0]: "Host SPI SCK (mode 0)"
+  ui[1]: "Host SPI MOSI"
+  ui[2]: "Host SPI CS_n"
+  ui[3]: "Unused"
+  ui[4]: "Unused"
+  ui[5]: "Unused"
+  ui[6]: "Unused"
+  ui[7]: "Unused"
+
+  # Outputs
+  uo[0]: "Host SPI MISO"
+  uo[1]: "Input ready"
+  uo[2]: "Output valid"
+  uo[3]: "Done"
+  uo[4]: "Error"
+  uo[5]: "0 (unused)"
+  uo[6]: "0 (unused)"
+  uo[7]: "0 (unused)"
+
+  # Bidirectional pins
+  uio[0]: "Flash CS0_n, constant 1"
+  uio[1]: "PSRAM SD0"
+  uio[2]: "PSRAM SD1"
+  uio[3]: "PSRAM SCK"
+  uio[4]: "PSRAM SD2"
+  uio[5]: "PSRAM SD3"
+  uio[6]: "PSRAM CS_n"
+  uio[7]: "RAM B CS2_n, constant 1"
+
+# Do not change!
+yaml_version: 6
