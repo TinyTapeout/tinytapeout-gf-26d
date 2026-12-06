@@ -1,159 +1,6515 @@
 {
-  "version": 1,
-  "author": "Uri Shaked",
-  "editor": "wokwi",
-  "parts": [
-    {
-      "type": "wokwi-dip-switch-8",
-      "id": "sw1",
-      "top": -176.5,
-      "left": -94.5,
-      "rotate": 90,
-      "attrs": {}
-    },
-    { "type": "wokwi-gate-not", "id": "not3", "top": -182.4, "left": 163.2, "attrs": {} },
-    { "type": "wokwi-gate-not", "id": "not4", "top": -172.8, "left": 163.2, "attrs": {} },
-    {
-      "type": "wokwi-clock-generator",
-      "id": "clock1",
-      "top": -355.2,
-      "left": -115.2,
-      "attrs": { "frequency": "1" }
-    },
-    { "type": "wokwi-gnd", "id": "pwr2", "top": -76.8, "left": 565.8, "attrs": {} },
-    { "type": "wokwi-vcc", "id": "pwr1", "top": -229.64, "left": -115.2, "attrs": {} },
-    {
-      "type": "wokwi-7segment",
-      "id": "sevseg1",
-      "top": -187.02,
-      "left": 552.28,
-      "attrs": { "common": "cathode" }
-    },
-    {
-      "type": "wokwi-slide-switch",
-      "id": "sw2",
-      "top": -370,
-      "left": -35.3,
-      "attrs": { "value": "1" }
-    },
-    {
-      "type": "wokwi-pushbutton",
-      "id": "btn1",
-      "top": -349,
-      "left": 19.2,
-      "attrs": { "color": "grey", "label": "Step", "bounce": "0", "key": "s" }
-    },
-    { "type": "wokwi-vcc", "id": "pwr3", "top": -373.64, "left": 105.6, "attrs": {} },
-    {
-      "type": "board-tt-block-input",
-      "id": "ttin",
-      "top": -228.13,
-      "left": 4.8,
-      "attrs": { "verilogRole": "input" }
-    },
-    {
-      "type": "wokwi-pushbutton",
-      "id": "btn2",
-      "top": -301,
-      "left": -134.4,
-      "attrs": { "color": "grey", "label": "RESET", "bounce": "0", "key": "r" }
-    },
-    { "type": "wokwi-gnd", "id": "gnd1", "top": -259.2, "left": -163.8, "attrs": {} },
-    {
-      "type": "board-tt-block-output",
-      "id": "ttout",
-      "top": -208.93,
-      "left": 360,
-      "attrs": { "verilogRole": "output" }
-    },
-    {
-      "type": "wokwi-resistor",
-      "id": "r2",
-      "top": -293.65,
-      "left": -211.2,
-      "attrs": { "value": "1000" }
-    },
-    { "type": "wokwi-vcc", "id": "pwr5", "top": -325.64, "left": -230.4, "attrs": {} },
-    {
-      "type": "wokwi-text",
-      "id": "text1",
-      "top": -96,
-      "left": -144,
-      "attrs": { "text": "2. Change input values" }
-    },
-    {
-      "type": "wokwi-text",
-      "id": "text2",
-      "top": -288,
-      "left": 38.4,
-      "attrs": { "text": "3. Tap to advance clock" }
-    },
-    {
-      "type": "wokwi-text",
-      "id": "text3",
-      "top": -432,
-      "left": -230.4,
-      "attrs": { "text": "1. Simulate with the green ▶ button" }
-    },
-    {
-      "type": "wokwi-text",
-      "id": "text5",
-      "top": -268.8,
-      "left": 374.4,
-      "attrs": { "text": "4. Watch the outputs changing" }
-    },
-    { "type": "wokwi-gate-nand-2", "id": "nand1", "top": -259.2, "left": 163.2, "attrs": {} },
-    { "type": "wokwi-gate-nand-2", "id": "nand2", "top": -384, "left": 393.6, "attrs": {} },
-    { "type": "wokwi-gate-and-2", "id": "and1", "top": -288, "left": 288, "attrs": {} }
+ "version": 1,
+ "author": "Uri Shaked",
+ "editor": "wokwi",
+ "parts": [
+  {
+   "type": "wokwi-dip-switch-8",
+   "id": "sw1",
+   "top": -176.5,
+   "left": -94.5,
+   "rotate": 90,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-clock-generator",
+   "id": "clock1",
+   "top": -355.2,
+   "left": -115.2,
+   "attrs": {
+    "frequency": "1000"
+   }
+  },
+  {
+   "type": "wokwi-gnd",
+   "id": "pwr2",
+   "top": -76.8,
+   "left": 565.8,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-vcc",
+   "id": "pwr1",
+   "top": -229.64,
+   "left": -115.2,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-7segment",
+   "id": "sevseg1",
+   "top": -183.24,
+   "left": 552.28,
+   "attrs": {
+    "common": "cathode"
+   }
+  },
+  {
+   "type": "wokwi-slide-switch",
+   "id": "sw2",
+   "top": -370,
+   "left": -35.3,
+   "attrs": {
+    "value": "1"
+   }
+  },
+  {
+   "type": "wokwi-pushbutton",
+   "id": "btn1",
+   "top": -349,
+   "left": 19.2,
+   "attrs": {
+    "color": "grey",
+    "label": "Step",
+    "bounce": "0",
+    "key": "s"
+   }
+  },
+  {
+   "type": "wokwi-vcc",
+   "id": "pwr3",
+   "top": -373.64,
+   "left": 105.6,
+   "attrs": {}
+  },
+  {
+   "type": "board-tt-block-input",
+   "id": "ttin",
+   "top": -228.13,
+   "left": 4.8,
+   "attrs": {
+    "verilogRole": "input"
+   }
+  },
+  {
+   "type": "wokwi-pushbutton",
+   "id": "btn2",
+   "top": -301,
+   "left": -134.4,
+   "attrs": {
+    "color": "grey",
+    "label": "RESET",
+    "bounce": "0",
+    "key": "r"
+   }
+  },
+  {
+   "type": "wokwi-gnd",
+   "id": "gnd1",
+   "top": -259.2,
+   "left": -163.8,
+   "attrs": {}
+  },
+  {
+   "type": "board-tt-block-output",
+   "id": "ttout",
+   "top": -208.93,
+   "left": 360,
+   "attrs": {
+    "verilogRole": "output"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "r2",
+   "top": -293.65,
+   "left": -211.2,
+   "attrs": {
+    "value": "1000"
+   }
+  },
+  {
+   "type": "wokwi-vcc",
+   "id": "pwr5",
+   "top": -325.64,
+   "left": -230.4,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-text",
+   "id": "text1",
+   "top": -96,
+   "left": -144,
+   "attrs": {
+    "text": "Switches 1-7: flip the number shown. Switch 8 ON during RESET = leader"
+   }
+  },
+  {
+   "type": "wokwi-text",
+   "id": "text3",
+   "top": -432,
+   "left": -230.4,
+   "attrs": {
+    "text": "Quick-draw duel. Simulate with the green button"
+   }
+  },
+  {
+   "type": "wokwi-text",
+   "id": "text5",
+   "top": -268.8,
+   "left": 374.4,
+   "attrs": {
+    "text": "- ready, 1-7 GO, y win, L lose, E early, F wrong. Dot = leader"
+   }
+  },
+  {
+   "type": "board-tt-block-bidirectional-io",
+   "id": "ttio0",
+   "top": 60.0,
+   "left": 150,
+   "attrs": {
+    "verilogRole": "bidirectional",
+    "verilogBit": "0"
+   }
+  },
+  {
+   "type": "board-tt-block-bidirectional-io",
+   "id": "ttio1",
+   "top": 98.4,
+   "left": 150,
+   "attrs": {
+    "verilogRole": "bidirectional",
+    "verilogBit": "1"
+   }
+  },
+  {
+   "type": "board-tt-block-bidirectional-io",
+   "id": "ttio2",
+   "top": 136.8,
+   "left": 150,
+   "attrs": {
+    "verilogRole": "bidirectional",
+    "verilogBit": "2"
+   }
+  },
+  {
+   "type": "board-tt-block-bidirectional-io",
+   "id": "ttio3",
+   "top": 175.2,
+   "left": 150,
+   "attrs": {
+    "verilogRole": "bidirectional",
+    "verilogBit": "3"
+   }
+  },
+  {
+   "type": "board-tt-block-bidirectional-io",
+   "id": "ttio4",
+   "top": 60.0,
+   "left": 275,
+   "attrs": {
+    "verilogRole": "bidirectional",
+    "verilogBit": "4"
+   }
+  },
+  {
+   "type": "board-tt-block-bidirectional-io",
+   "id": "ttio5",
+   "top": 98.4,
+   "left": 275,
+   "attrs": {
+    "verilogRole": "bidirectional",
+    "verilogBit": "5"
+   }
+  },
+  {
+   "type": "board-tt-block-bidirectional-io",
+   "id": "ttio6",
+   "top": 136.8,
+   "left": 275,
+   "attrs": {
+    "verilogRole": "bidirectional",
+    "verilogBit": "6"
+   }
+  },
+  {
+   "type": "board-tt-block-bidirectional-io",
+   "id": "ttio7",
+   "top": 175.2,
+   "left": 275,
+   "attrs": {
+    "verilogRole": "bidirectional",
+    "verilogBit": "7"
+   }
+  },
+  {
+   "type": "wokwi-vcc",
+   "id": "vccL",
+   "top": 0,
+   "left": 700,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gnd",
+   "id": "gndL",
+   "top": 40,
+   "left": 700,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-dip-switch-8",
+   "id": "swp",
+   "top": 230,
+   "left": 450,
+   "rotate": 90,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-vcc",
+   "id": "vccP",
+   "top": 180,
+   "left": 430,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gnd",
+   "id": "gndP",
+   "top": 380,
+   "left": 560,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-text",
+   "id": "textP",
+   "top": 200,
+   "left": 380,
+   "attrs": {
+    "text": "Fake other board: 1 = READY/num bit 1, 2 = bit 2, 3 = bit 4, 4 = HIT"
+   }
+  },
+  {
+   "type": "wokwi-text",
+   "id": "textL",
+   "top": 200,
+   "left": 650,
+   "attrs": {
+    "text": "LEDs = what this board sends (uio 0-3)"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "rp0",
+   "top": 300,
+   "left": 520,
+   "attrs": {
+    "value": "10000"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "ledu0",
+   "top": 230,
+   "left": 650,
+   "attrs": {
+    "color": "red"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "rp1",
+   "top": 320,
+   "left": 520,
+   "attrs": {
+    "value": "10000"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "ledu1",
+   "top": 230,
+   "left": 690,
+   "attrs": {
+    "color": "red"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "rp2",
+   "top": 340,
+   "left": 520,
+   "attrs": {
+    "value": "10000"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "ledu2",
+   "top": 230,
+   "left": 730,
+   "attrs": {
+    "color": "red"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "rp3",
+   "top": 360,
+   "left": 520,
+   "attrs": {
+    "value": "10000"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "ledu3",
+   "top": 230,
+   "left": 770,
+   "attrs": {
+    "color": "red"
+   }
+  },
+  {
+   "type": "wokwi-gate-not",
+   "id": "g0",
+   "top": 450,
+   "left": 150,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g1",
+   "top": 450,
+   "left": 255,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g2",
+   "top": 450,
+   "left": 360,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g3",
+   "top": 450,
+   "left": 465,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-xor-2",
+   "id": "g4",
+   "top": 450,
+   "left": 570,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g5",
+   "top": 450,
+   "left": 675,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-xor-2",
+   "id": "g6",
+   "top": 450,
+   "left": 780,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g7",
+   "top": 450,
+   "left": 885,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-xor-2",
+   "id": "g8",
+   "top": 450,
+   "left": 990,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g9",
+   "top": 450,
+   "left": 1095,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-xor-2",
+   "id": "g10",
+   "top": 450,
+   "left": 1200,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g11",
+   "top": 450,
+   "left": 1305,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-xor-2",
+   "id": "g12",
+   "top": 450,
+   "left": 1410,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g13",
+   "top": 450,
+   "left": 1515,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-xor-2",
+   "id": "g14",
+   "top": 450,
+   "left": 1620,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g15",
+   "top": 450,
+   "left": 1725,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-xor-2",
+   "id": "g16",
+   "top": 450,
+   "left": 1830,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g17",
+   "top": 450,
+   "left": 1935,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-xor-2",
+   "id": "g18",
+   "top": 450,
+   "left": 2040,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g19",
+   "top": 450,
+   "left": 2145,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-xor-2",
+   "id": "g20",
+   "top": 450,
+   "left": 2250,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g21",
+   "top": 450,
+   "left": 2355,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g22",
+   "top": 450,
+   "left": 2460,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g23",
+   "top": 450,
+   "left": 2565,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g24",
+   "top": 520,
+   "left": 150,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-xor-2",
+   "id": "g25",
+   "top": 520,
+   "left": 255,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-xor-2",
+   "id": "g26",
+   "top": 520,
+   "left": 360,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g27",
+   "top": 520,
+   "left": 465,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g28",
+   "top": 520,
+   "left": 570,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g29",
+   "top": 520,
+   "left": 675,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g30",
+   "top": 520,
+   "left": 780,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g31",
+   "top": 520,
+   "left": 885,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g32",
+   "top": 520,
+   "left": 990,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g33",
+   "top": 520,
+   "left": 1095,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-not",
+   "id": "g34",
+   "top": 520,
+   "left": 1200,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g35",
+   "top": 520,
+   "left": 1305,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g36",
+   "top": 520,
+   "left": 1410,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g37",
+   "top": 520,
+   "left": 1515,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g38",
+   "top": 520,
+   "left": 1620,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g39",
+   "top": 520,
+   "left": 1725,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g40",
+   "top": 520,
+   "left": 1830,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g41",
+   "top": 520,
+   "left": 1935,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g42",
+   "top": 520,
+   "left": 2040,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g43",
+   "top": 520,
+   "left": 2145,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g44",
+   "top": 520,
+   "left": 2250,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-not",
+   "id": "g45",
+   "top": 520,
+   "left": 2355,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g46",
+   "top": 520,
+   "left": 2460,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g47",
+   "top": 520,
+   "left": 2565,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-not",
+   "id": "g48",
+   "top": 590,
+   "left": 150,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g49",
+   "top": 590,
+   "left": 255,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g50",
+   "top": 590,
+   "left": 360,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g51",
+   "top": 590,
+   "left": 465,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g52",
+   "top": 590,
+   "left": 570,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g53",
+   "top": 590,
+   "left": 675,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g54",
+   "top": 590,
+   "left": 780,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g55",
+   "top": 590,
+   "left": 885,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g56",
+   "top": 590,
+   "left": 990,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g57",
+   "top": 590,
+   "left": 1095,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g58",
+   "top": 590,
+   "left": 1200,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g59",
+   "top": 590,
+   "left": 1305,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g60",
+   "top": 590,
+   "left": 1410,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g61",
+   "top": 590,
+   "left": 1515,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g62",
+   "top": 590,
+   "left": 1620,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g63",
+   "top": 590,
+   "left": 1725,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-not",
+   "id": "g64",
+   "top": 590,
+   "left": 1830,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g65",
+   "top": 590,
+   "left": 1935,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g66",
+   "top": 590,
+   "left": 2040,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g67",
+   "top": 590,
+   "left": 2145,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g68",
+   "top": 590,
+   "left": 2250,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-not",
+   "id": "g69",
+   "top": 590,
+   "left": 2355,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g70",
+   "top": 590,
+   "left": 2460,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g71",
+   "top": 590,
+   "left": 2565,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g72",
+   "top": 660,
+   "left": 150,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-not",
+   "id": "g73",
+   "top": 660,
+   "left": 255,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-not",
+   "id": "g74",
+   "top": 660,
+   "left": 360,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g75",
+   "top": 660,
+   "left": 465,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g76",
+   "top": 660,
+   "left": 570,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g77",
+   "top": 660,
+   "left": 675,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g78",
+   "top": 660,
+   "left": 780,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g79",
+   "top": 660,
+   "left": 885,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-not",
+   "id": "g80",
+   "top": 660,
+   "left": 990,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g81",
+   "top": 660,
+   "left": 1095,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g82",
+   "top": 660,
+   "left": 1200,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g83",
+   "top": 660,
+   "left": 1305,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-xor-2",
+   "id": "g84",
+   "top": 660,
+   "left": 1410,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g85",
+   "top": 660,
+   "left": 1515,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-xor-2",
+   "id": "g86",
+   "top": 660,
+   "left": 1620,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g87",
+   "top": 660,
+   "left": 1725,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g88",
+   "top": 660,
+   "left": 1830,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g89",
+   "top": 660,
+   "left": 1935,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g90",
+   "top": 660,
+   "left": 2040,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g91",
+   "top": 660,
+   "left": 2145,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g92",
+   "top": 660,
+   "left": 2250,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-not",
+   "id": "g93",
+   "top": 660,
+   "left": 2355,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g94",
+   "top": 660,
+   "left": 2460,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g95",
+   "top": 660,
+   "left": 2565,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g96",
+   "top": 730,
+   "left": 150,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g97",
+   "top": 730,
+   "left": 255,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g98",
+   "top": 730,
+   "left": 360,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g99",
+   "top": 730,
+   "left": 465,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g100",
+   "top": 730,
+   "left": 570,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g101",
+   "top": 730,
+   "left": 675,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g102",
+   "top": 730,
+   "left": 780,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g103",
+   "top": 730,
+   "left": 885,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g104",
+   "top": 730,
+   "left": 990,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g105",
+   "top": 730,
+   "left": 1095,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g106",
+   "top": 730,
+   "left": 1200,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g107",
+   "top": 730,
+   "left": 1305,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g108",
+   "top": 730,
+   "left": 1410,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g109",
+   "top": 730,
+   "left": 1515,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g110",
+   "top": 730,
+   "left": 1620,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g111",
+   "top": 730,
+   "left": 1725,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g112",
+   "top": 730,
+   "left": 1830,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-not",
+   "id": "g113",
+   "top": 730,
+   "left": 1935,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g114",
+   "top": 730,
+   "left": 2040,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g115",
+   "top": 730,
+   "left": 2145,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g116",
+   "top": 730,
+   "left": 2250,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g117",
+   "top": 730,
+   "left": 2355,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g118",
+   "top": 730,
+   "left": 2460,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g119",
+   "top": 730,
+   "left": 2565,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g120",
+   "top": 800,
+   "left": 150,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g121",
+   "top": 800,
+   "left": 255,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g122",
+   "top": 800,
+   "left": 360,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g123",
+   "top": 800,
+   "left": 465,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g124",
+   "top": 800,
+   "left": 570,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g125",
+   "top": 800,
+   "left": 675,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g126",
+   "top": 800,
+   "left": 780,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g127",
+   "top": 800,
+   "left": 885,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g128",
+   "top": 800,
+   "left": 990,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g129",
+   "top": 800,
+   "left": 1095,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g130",
+   "top": 800,
+   "left": 1200,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g131",
+   "top": 800,
+   "left": 1305,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g132",
+   "top": 800,
+   "left": 1410,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g133",
+   "top": 800,
+   "left": 1515,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g134",
+   "top": 800,
+   "left": 1620,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g135",
+   "top": 800,
+   "left": 1725,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g136",
+   "top": 800,
+   "left": 1830,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g137",
+   "top": 800,
+   "left": 1935,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g138",
+   "top": 800,
+   "left": 2040,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g139",
+   "top": 800,
+   "left": 2145,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g140",
+   "top": 800,
+   "left": 2250,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g141",
+   "top": 800,
+   "left": 2355,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g142",
+   "top": 800,
+   "left": 2460,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g143",
+   "top": 800,
+   "left": 2565,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g144",
+   "top": 870,
+   "left": 150,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g145",
+   "top": 870,
+   "left": 255,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g146",
+   "top": 870,
+   "left": 360,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g147",
+   "top": 870,
+   "left": 465,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g148",
+   "top": 870,
+   "left": 570,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g149",
+   "top": 870,
+   "left": 675,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g150",
+   "top": 870,
+   "left": 780,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g151",
+   "top": 870,
+   "left": 885,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g152",
+   "top": 870,
+   "left": 990,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g153",
+   "top": 870,
+   "left": 1095,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g154",
+   "top": 870,
+   "left": 1200,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g155",
+   "top": 870,
+   "left": 1305,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g156",
+   "top": 870,
+   "left": 1410,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g157",
+   "top": 870,
+   "left": 1515,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-not",
+   "id": "g158",
+   "top": 870,
+   "left": 1620,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g159",
+   "top": 870,
+   "left": 1725,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-not",
+   "id": "g160",
+   "top": 870,
+   "left": 1830,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g161",
+   "top": 870,
+   "left": 1935,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-not",
+   "id": "g162",
+   "top": 870,
+   "left": 2040,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g163",
+   "top": 870,
+   "left": 2145,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-not",
+   "id": "g164",
+   "top": 870,
+   "left": 2250,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g165",
+   "top": 870,
+   "left": 2355,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-not",
+   "id": "g166",
+   "top": 870,
+   "left": 2460,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g167",
+   "top": 870,
+   "left": 2565,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-not",
+   "id": "g168",
+   "top": 940,
+   "left": 150,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g169",
+   "top": 940,
+   "left": 255,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-not",
+   "id": "g170",
+   "top": 940,
+   "left": 360,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g171",
+   "top": 940,
+   "left": 465,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g172",
+   "top": 940,
+   "left": 570,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g173",
+   "top": 940,
+   "left": 675,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g174",
+   "top": 940,
+   "left": 780,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g175",
+   "top": 940,
+   "left": 885,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g176",
+   "top": 940,
+   "left": 990,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g177",
+   "top": 940,
+   "left": 1095,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g178",
+   "top": 940,
+   "left": 1200,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-not",
+   "id": "g179",
+   "top": 940,
+   "left": 1305,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g180",
+   "top": 940,
+   "left": 1410,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g181",
+   "top": 940,
+   "left": 1515,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g182",
+   "top": 940,
+   "left": 1620,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g183",
+   "top": 940,
+   "left": 1725,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g184",
+   "top": 940,
+   "left": 1830,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g185",
+   "top": 940,
+   "left": 1935,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g186",
+   "top": 940,
+   "left": 2040,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g187",
+   "top": 940,
+   "left": 2145,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-not",
+   "id": "g188",
+   "top": 940,
+   "left": 2250,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g189",
+   "top": 940,
+   "left": 2355,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g190",
+   "top": 940,
+   "left": 2460,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g191",
+   "top": 940,
+   "left": 2565,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g192",
+   "top": 1010,
+   "left": 150,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g193",
+   "top": 1010,
+   "left": 255,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g194",
+   "top": 1010,
+   "left": 360,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g195",
+   "top": 1010,
+   "left": 465,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g196",
+   "top": 1010,
+   "left": 570,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g197",
+   "top": 1010,
+   "left": 675,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g198",
+   "top": 1010,
+   "left": 780,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g199",
+   "top": 1010,
+   "left": 885,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g200",
+   "top": 1010,
+   "left": 990,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g201",
+   "top": 1010,
+   "left": 1095,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g202",
+   "top": 1010,
+   "left": 1200,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g203",
+   "top": 1010,
+   "left": 1305,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g204",
+   "top": 1010,
+   "left": 1410,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g205",
+   "top": 1010,
+   "left": 1515,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g206",
+   "top": 1010,
+   "left": 1620,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g207",
+   "top": 1010,
+   "left": 1725,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g208",
+   "top": 1010,
+   "left": 1830,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g209",
+   "top": 1010,
+   "left": 1935,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g210",
+   "top": 1010,
+   "left": 2040,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g211",
+   "top": 1010,
+   "left": 2145,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g212",
+   "top": 1010,
+   "left": 2250,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g213",
+   "top": 1010,
+   "left": 2355,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g214",
+   "top": 1010,
+   "left": 2460,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g215",
+   "top": 1010,
+   "left": 2565,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g216",
+   "top": 1080,
+   "left": 150,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g217",
+   "top": 1080,
+   "left": 255,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g218",
+   "top": 1080,
+   "left": 360,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g219",
+   "top": 1080,
+   "left": 465,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g220",
+   "top": 1080,
+   "left": 570,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g221",
+   "top": 1080,
+   "left": 675,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g222",
+   "top": 1080,
+   "left": 780,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-and-2",
+   "id": "g223",
+   "top": 1080,
+   "left": 885,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g224",
+   "top": 1080,
+   "left": 990,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g225",
+   "top": 1080,
+   "left": 1095,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g226",
+   "top": 1080,
+   "left": 1200,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g227",
+   "top": 1080,
+   "left": 1305,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g228",
+   "top": 1080,
+   "left": 1410,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g229",
+   "top": 1080,
+   "left": 1515,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g230",
+   "top": 1080,
+   "left": 1620,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g231",
+   "top": 1080,
+   "left": 1725,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g232",
+   "top": 1080,
+   "left": 1830,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g233",
+   "top": 1080,
+   "left": 1935,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g234",
+   "top": 1080,
+   "left": 2040,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g235",
+   "top": 1080,
+   "left": 2145,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g236",
+   "top": 1080,
+   "left": 2250,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g237",
+   "top": 1080,
+   "left": 2355,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g238",
+   "top": 1080,
+   "left": 2460,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g239",
+   "top": 1080,
+   "left": 2565,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g240",
+   "top": 1150,
+   "left": 150,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g241",
+   "top": 1150,
+   "left": 255,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g242",
+   "top": 1150,
+   "left": 360,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g243",
+   "top": 1150,
+   "left": 465,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g244",
+   "top": 1150,
+   "left": 570,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g245",
+   "top": 1150,
+   "left": 675,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g246",
+   "top": 1150,
+   "left": 780,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g247",
+   "top": 1150,
+   "left": 885,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g248",
+   "top": 1150,
+   "left": 990,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g249",
+   "top": 1150,
+   "left": 1095,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g250",
+   "top": 1150,
+   "left": 1200,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g251",
+   "top": 1150,
+   "left": 1305,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g252",
+   "top": 1150,
+   "left": 1410,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g253",
+   "top": 1150,
+   "left": 1515,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g254",
+   "top": 1150,
+   "left": 1620,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-gate-or-2",
+   "id": "g255",
+   "top": 1150,
+   "left": 1725,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff0",
+   "top": 1150,
+   "left": 1830,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff1",
+   "top": 1150,
+   "left": 1935,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff2",
+   "top": 1150,
+   "left": 2040,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff3",
+   "top": 1150,
+   "left": 2145,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff4",
+   "top": 1150,
+   "left": 2250,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff5",
+   "top": 1150,
+   "left": 2355,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff6",
+   "top": 1150,
+   "left": 2460,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff7",
+   "top": 1150,
+   "left": 2565,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff8",
+   "top": 1220,
+   "left": 150,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff9",
+   "top": 1220,
+   "left": 255,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff10",
+   "top": 1220,
+   "left": 360,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff11",
+   "top": 1220,
+   "left": 465,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff12",
+   "top": 1220,
+   "left": 570,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff13",
+   "top": 1220,
+   "left": 675,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff14",
+   "top": 1220,
+   "left": 780,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff15",
+   "top": 1220,
+   "left": 885,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff16",
+   "top": 1220,
+   "left": 990,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff17",
+   "top": 1220,
+   "left": 1095,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff18",
+   "top": 1220,
+   "left": 1200,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff19",
+   "top": 1220,
+   "left": 1305,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff20",
+   "top": 1220,
+   "left": 1410,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff21",
+   "top": 1220,
+   "left": 1515,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff22",
+   "top": 1220,
+   "left": 1620,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff23",
+   "top": 1220,
+   "left": 1725,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff24",
+   "top": 1220,
+   "left": 1830,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff25",
+   "top": 1220,
+   "left": 1935,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff26",
+   "top": 1220,
+   "left": 2040,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff27",
+   "top": 1220,
+   "left": 2145,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff28",
+   "top": 1220,
+   "left": 2250,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff29",
+   "top": 1220,
+   "left": 2355,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff30",
+   "top": 1220,
+   "left": 2460,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff31",
+   "top": 1220,
+   "left": 2565,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff32",
+   "top": 1290,
+   "left": 150,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff33",
+   "top": 1290,
+   "left": 255,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff34",
+   "top": 1290,
+   "left": 360,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff35",
+   "top": 1290,
+   "left": 465,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff36",
+   "top": 1290,
+   "left": 570,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff37",
+   "top": 1290,
+   "left": 675,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff38",
+   "top": 1290,
+   "left": 780,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff39",
+   "top": 1290,
+   "left": 885,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff40",
+   "top": 1290,
+   "left": 990,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff41",
+   "top": 1290,
+   "left": 1095,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff42",
+   "top": 1290,
+   "left": 1200,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-flip-flop-d",
+   "id": "ff43",
+   "top": 1290,
+   "left": 1305,
+   "attrs": {}
+  }
+ ],
+ "connections": [
+  [
+   "pwr1:VCC",
+   "sw1:8a",
+   "red",
+   [
+    "v0"
+   ]
   ],
-  "connections": [
-    [ "pwr1:VCC", "sw1:8a", "red", [ "v0" ] ],
-    [ "pwr1:VCC", "sw1:7a", "red", [ "v0" ] ],
-    [ "pwr1:VCC", "sw1:6a", "red", [ "v0" ] ],
-    [ "pwr1:VCC", "sw1:5a", "red", [ "v0" ] ],
-    [ "pwr1:VCC", "sw1:4a", "red", [ "v0" ] ],
-    [ "pwr1:VCC", "sw1:1a", "red", [ "v0" ] ],
-    [ "pwr1:VCC", "sw1:2a", "red", [ "v0" ] ],
-    [ "pwr1:VCC", "sw1:3a", "red", [ "v0" ] ],
-    [ "not3:OUT", "ttout:OUT2", "violet", [ "v0" ] ],
-    [ "ttout:OUT3", "not4:OUT", "violet", [ "h0" ] ],
-    [ "ttout:EXTOUT0", "sevseg1:A", "green", [ "h21.01", "v-28.8", "h96" ] ],
-    [ "ttout:EXTOUT1", "sevseg1:B", "green", [ "h11.41", "v-48", "h122.99", "v41.34" ] ],
-    [
-      "ttout:EXTOUT2",
-      "sevseg1:C",
-      "green",
-      [ "h30.61", "v-38.4", "h115.2", "v105.6", "h-28.8" ]
-    ],
-    [ "ttout:EXTOUT3", "sevseg1:D", "green", [ "h57.6", "v57.6", "h48" ] ],
-    [ "sevseg1:E", "ttout:EXTOUT4", "green", [ "v9.6", "h-48", "v-38.4" ] ],
-    [ "ttout:EXTOUT5", "sevseg1:F", "green", [ "h69.01", "v-57.6", "h28.8" ] ],
-    [ "ttout:EXTOUT6", "sevseg1:G", "green", [ "h78.61", "v-57.6" ] ],
-    [ "ttout:EXTOUT7", "sevseg1:DP", "green", [ "v28.8", "h136.21" ] ],
-    [ "pwr2:GND", "sevseg1:COM.1", "black", [ "v0" ] ],
-    [ "sw2:1", "clock1:CLK", "blue", [ "h-19.2", "v-57.6" ] ],
-    [ "sw1:1b", "ttin:EXTIN0", "green", [ "h0" ] ],
-    [ "sw1:2b", "ttin:EXTIN1", "green", [ "h0" ] ],
-    [ "ttin:EXTIN2", "sw1:3b", "green", [ "h0" ] ],
-    [ "ttin:EXTIN3", "sw1:4b", "green", [ "h0" ] ],
-    [ "sw1:5b", "ttin:EXTIN4", "green", [ "h0" ] ],
-    [ "ttin:EXTIN5", "sw1:6b", "green", [ "h0" ] ],
-    [ "sw1:7b", "ttin:EXTIN6", "green", [ "h0" ] ],
-    [ "sw1:8b", "ttin:EXTIN7", "green", [ "v0" ] ],
-    [ "sw2:2", "ttin:EXTCLK", "blue", [ "v0" ] ],
-    [ "not3:IN", "ttin:IN2", "green", [ "v0" ] ],
-    [ "not4:IN", "ttin:IN3", "green", [ "v0" ] ],
-    [ "ttin:IN4", "ttout:OUT4", "green", [ "h0" ] ],
-    [ "ttout:OUT5", "ttin:IN5", "green", [ "h0" ] ],
-    [ "ttin:IN6", "ttout:OUT6", "green", [ "h0" ] ],
-    [ "ttout:OUT7", "ttin:IN7", "green", [ "h0" ] ],
-    [ "btn1:1.l", "sw2:3", "blue", [ "h0" ] ],
-    [ "pwr3:VCC", "btn1:2.r", "red", [ "v0" ] ],
-    [ "btn2:2.l", "gnd1:GND", "black", [ "h0" ] ],
-    [ "ttin:EXTRST_N", "btn2:1.r", "orange", [ "h-38.4", "v-96" ] ],
-    [ "btn2:1.l", "r2:2", "green", [ "h0" ] ],
-    [ "pwr5:VCC", "r2:1", "red", [ "v0" ] ],
-    [ "ttin:CLK", "ttout:OUT0", "green", [ "h230.4", "v19.2" ] ]
+  [
+   "pwr1:VCC",
+   "sw1:7a",
+   "red",
+   [
+    "v0"
+   ]
   ],
-  "dependencies": {}
+  [
+   "pwr1:VCC",
+   "sw1:6a",
+   "red",
+   [
+    "v0"
+   ]
+  ],
+  [
+   "pwr1:VCC",
+   "sw1:5a",
+   "red",
+   [
+    "v0"
+   ]
+  ],
+  [
+   "pwr1:VCC",
+   "sw1:4a",
+   "red",
+   [
+    "v0"
+   ]
+  ],
+  [
+   "pwr1:VCC",
+   "sw1:1a",
+   "red",
+   [
+    "v0"
+   ]
+  ],
+  [
+   "pwr1:VCC",
+   "sw1:2a",
+   "red",
+   [
+    "v0"
+   ]
+  ],
+  [
+   "pwr1:VCC",
+   "sw1:3a",
+   "red",
+   [
+    "v0"
+   ]
+  ],
+  [
+   "ttout:EXTOUT0",
+   "sevseg1:A",
+   "green",
+   [
+    "h21.01",
+    "v-28.8",
+    "h96"
+   ]
+  ],
+  [
+   "ttout:EXTOUT1",
+   "sevseg1:B",
+   "green",
+   [
+    "h11.41",
+    "v-48",
+    "h122.99",
+    "v41.34"
+   ]
+  ],
+  [
+   "ttout:EXTOUT2",
+   "sevseg1:C",
+   "green",
+   [
+    "h30.61",
+    "v-38.4",
+    "h115.2",
+    "v105.6",
+    "h-28.8"
+   ]
+  ],
+  [
+   "ttout:EXTOUT3",
+   "sevseg1:D",
+   "green",
+   [
+    "h57.6",
+    "v57.6",
+    "h48"
+   ]
+  ],
+  [
+   "sevseg1:E",
+   "ttout:EXTOUT4",
+   "green",
+   [
+    "v9.6",
+    "h-48",
+    "v-38.4"
+   ]
+  ],
+  [
+   "ttout:EXTOUT5",
+   "sevseg1:F",
+   "green",
+   [
+    "h69.01",
+    "v-57.6",
+    "h28.8"
+   ]
+  ],
+  [
+   "ttout:EXTOUT6",
+   "sevseg1:G",
+   "green",
+   [
+    "h78.61",
+    "v-57.6"
+   ]
+  ],
+  [
+   "ttout:EXTOUT7",
+   "sevseg1:DP",
+   "green",
+   [
+    "v28.8",
+    "h136.21"
+   ]
+  ],
+  [
+   "pwr2:GND",
+   "sevseg1:COM.1",
+   "black",
+   [
+    "v0"
+   ]
+  ],
+  [
+   "sw2:1",
+   "clock1:CLK",
+   "blue",
+   [
+    "h-19.2",
+    "v-57.6"
+   ]
+  ],
+  [
+   "sw1:1b",
+   "ttin:EXTIN0",
+   "green",
+   [
+    "h0"
+   ]
+  ],
+  [
+   "sw1:2b",
+   "ttin:EXTIN1",
+   "green",
+   [
+    "h0"
+   ]
+  ],
+  [
+   "ttin:EXTIN2",
+   "sw1:3b",
+   "green",
+   [
+    "h0"
+   ]
+  ],
+  [
+   "ttin:EXTIN3",
+   "sw1:4b",
+   "green",
+   [
+    "h0"
+   ]
+  ],
+  [
+   "sw1:5b",
+   "ttin:EXTIN4",
+   "green",
+   [
+    "h0"
+   ]
+  ],
+  [
+   "ttin:EXTIN5",
+   "sw1:6b",
+   "green",
+   [
+    "h0"
+   ]
+  ],
+  [
+   "sw1:7b",
+   "ttin:EXTIN6",
+   "green",
+   [
+    "h0"
+   ]
+  ],
+  [
+   "sw1:8b",
+   "ttin:EXTIN7",
+   "green",
+   [
+    "v0"
+   ]
+  ],
+  [
+   "sw2:2",
+   "ttin:EXTCLK",
+   "blue",
+   [
+    "v0"
+   ]
+  ],
+  [
+   "btn1:1.l",
+   "sw2:3",
+   "blue",
+   [
+    "h0"
+   ]
+  ],
+  [
+   "pwr3:VCC",
+   "btn1:2.r",
+   "red",
+   [
+    "v0"
+   ]
+  ],
+  [
+   "btn2:2.l",
+   "gnd1:GND",
+   "black",
+   [
+    "h0"
+   ]
+  ],
+  [
+   "ttin:EXTRST_N",
+   "btn2:1.r",
+   "orange",
+   [
+    "h-38.4",
+    "v-96"
+   ]
+  ],
+  [
+   "btn2:1.l",
+   "r2:2",
+   "green",
+   [
+    "h0"
+   ]
+  ],
+  [
+   "pwr5:VCC",
+   "r2:1",
+   "red",
+   [
+    "v0"
+   ]
+  ],
+  [
+   "vccP:VCC",
+   "swp:1a",
+   "red",
+   []
+  ],
+  [
+   "swp:1b",
+   "ttio4:UIO",
+   "orange",
+   []
+  ],
+  [
+   "ttio4:UIO",
+   "rp0:1",
+   "orange",
+   []
+  ],
+  [
+   "rp0:2",
+   "gndP:GND",
+   "black",
+   []
+  ],
+  [
+   "ttio0:UIO",
+   "ledu0:A",
+   "red",
+   []
+  ],
+  [
+   "ledu0:C",
+   "gndP:GND",
+   "black",
+   []
+  ],
+  [
+   "vccP:VCC",
+   "swp:2a",
+   "red",
+   []
+  ],
+  [
+   "swp:2b",
+   "ttio5:UIO",
+   "orange",
+   []
+  ],
+  [
+   "ttio5:UIO",
+   "rp1:1",
+   "orange",
+   []
+  ],
+  [
+   "rp1:2",
+   "gndP:GND",
+   "black",
+   []
+  ],
+  [
+   "ttio1:UIO",
+   "ledu1:A",
+   "red",
+   []
+  ],
+  [
+   "ledu1:C",
+   "gndP:GND",
+   "black",
+   []
+  ],
+  [
+   "vccP:VCC",
+   "swp:3a",
+   "red",
+   []
+  ],
+  [
+   "swp:3b",
+   "ttio6:UIO",
+   "orange",
+   []
+  ],
+  [
+   "ttio6:UIO",
+   "rp2:1",
+   "orange",
+   []
+  ],
+  [
+   "rp2:2",
+   "gndP:GND",
+   "black",
+   []
+  ],
+  [
+   "ttio2:UIO",
+   "ledu2:A",
+   "red",
+   []
+  ],
+  [
+   "ledu2:C",
+   "gndP:GND",
+   "black",
+   []
+  ],
+  [
+   "vccP:VCC",
+   "swp:4a",
+   "red",
+   []
+  ],
+  [
+   "swp:4b",
+   "ttio7:UIO",
+   "orange",
+   []
+  ],
+  [
+   "ttio7:UIO",
+   "rp3:1",
+   "orange",
+   []
+  ],
+  [
+   "rp3:2",
+   "gndP:GND",
+   "black",
+   []
+  ],
+  [
+   "ttio3:UIO",
+   "ledu3:A",
+   "red",
+   []
+  ],
+  [
+   "ledu3:C",
+   "gndP:GND",
+   "black",
+   []
+  ],
+  [
+   "ttin:RST_N",
+   "g0:IN",
+   "green",
+   []
+  ],
+  [
+   "g0:OUT",
+   "g1:A",
+   "green",
+   []
+  ],
+  [
+   "ttin:IN7",
+   "g1:B",
+   "green",
+   []
+  ],
+  [
+   "ttin:RST_N",
+   "g2:A",
+   "green",
+   []
+  ],
+  [
+   "ff8:Q",
+   "g2:B",
+   "green",
+   []
+  ],
+  [
+   "g1:OUT",
+   "g3:A",
+   "green",
+   []
+  ],
+  [
+   "g2:OUT",
+   "g3:B",
+   "green",
+   []
+  ],
+  [
+   "ff10:Q",
+   "g4:A",
+   "green",
+   []
+  ],
+  [
+   "ff9:Q",
+   "g4:B",
+   "green",
+   []
+  ],
+  [
+   "ff9:Q",
+   "g5:A",
+   "green",
+   []
+  ],
+  [
+   "ff10:Q",
+   "g5:B",
+   "green",
+   []
+  ],
+  [
+   "ff11:Q",
+   "g6:A",
+   "green",
+   []
+  ],
+  [
+   "g5:OUT",
+   "g6:B",
+   "green",
+   []
+  ],
+  [
+   "g5:OUT",
+   "g7:A",
+   "green",
+   []
+  ],
+  [
+   "ff11:Q",
+   "g7:B",
+   "green",
+   []
+  ],
+  [
+   "ff12:Q",
+   "g8:A",
+   "green",
+   []
+  ],
+  [
+   "g7:OUT",
+   "g8:B",
+   "green",
+   []
+  ],
+  [
+   "g7:OUT",
+   "g9:A",
+   "green",
+   []
+  ],
+  [
+   "ff12:Q",
+   "g9:B",
+   "green",
+   []
+  ],
+  [
+   "ff13:Q",
+   "g10:A",
+   "green",
+   []
+  ],
+  [
+   "g9:OUT",
+   "g10:B",
+   "green",
+   []
+  ],
+  [
+   "g9:OUT",
+   "g11:A",
+   "green",
+   []
+  ],
+  [
+   "ff13:Q",
+   "g11:B",
+   "green",
+   []
+  ],
+  [
+   "ff14:Q",
+   "g12:A",
+   "green",
+   []
+  ],
+  [
+   "g11:OUT",
+   "g12:B",
+   "green",
+   []
+  ],
+  [
+   "g11:OUT",
+   "g13:A",
+   "green",
+   []
+  ],
+  [
+   "ff14:Q",
+   "g13:B",
+   "green",
+   []
+  ],
+  [
+   "ff15:Q",
+   "g14:A",
+   "green",
+   []
+  ],
+  [
+   "g13:OUT",
+   "g14:B",
+   "green",
+   []
+  ],
+  [
+   "g13:OUT",
+   "g15:A",
+   "green",
+   []
+  ],
+  [
+   "ff15:Q",
+   "g15:B",
+   "green",
+   []
+  ],
+  [
+   "ff16:Q",
+   "g16:A",
+   "green",
+   []
+  ],
+  [
+   "g15:OUT",
+   "g16:B",
+   "green",
+   []
+  ],
+  [
+   "g15:OUT",
+   "g17:A",
+   "green",
+   []
+  ],
+  [
+   "ff16:Q",
+   "g17:B",
+   "green",
+   []
+  ],
+  [
+   "ff17:Q",
+   "g18:A",
+   "green",
+   []
+  ],
+  [
+   "g17:OUT",
+   "g18:B",
+   "green",
+   []
+  ],
+  [
+   "g17:OUT",
+   "g19:A",
+   "green",
+   []
+  ],
+  [
+   "ff17:Q",
+   "g19:B",
+   "green",
+   []
+  ],
+  [
+   "ff18:Q",
+   "g20:A",
+   "green",
+   []
+  ],
+  [
+   "g19:OUT",
+   "g20:B",
+   "green",
+   []
+  ],
+  [
+   "g19:OUT",
+   "g21:A",
+   "green",
+   []
+  ],
+  [
+   "ff18:Q",
+   "g21:B",
+   "green",
+   []
+  ],
+  [
+   "ff19:Q",
+   "g22:A",
+   "green",
+   []
+  ],
+  [
+   "ff20:Q",
+   "g22:B",
+   "green",
+   []
+  ],
+  [
+   "g22:OUT",
+   "g23:A",
+   "green",
+   []
+  ],
+  [
+   "ff21:Q",
+   "g23:B",
+   "green",
+   []
+  ],
+  [
+   "ff19:NOTQ",
+   "g24:A",
+   "green",
+   []
+  ],
+  [
+   "g23:OUT",
+   "g24:B",
+   "green",
+   []
+  ],
+  [
+   "ff20:Q",
+   "g25:A",
+   "green",
+   []
+  ],
+  [
+   "ff19:Q",
+   "g25:B",
+   "green",
+   []
+  ],
+  [
+   "ff21:Q",
+   "g26:A",
+   "green",
+   []
+  ],
+  [
+   "g22:OUT",
+   "g26:B",
+   "green",
+   []
+  ],
+  [
+   "ttin:IN0",
+   "g27:A",
+   "green",
+   []
+  ],
+  [
+   "ttin:IN1",
+   "g27:B",
+   "green",
+   []
+  ],
+  [
+   "ttin:IN2",
+   "g28:A",
+   "green",
+   []
+  ],
+  [
+   "ttin:IN3",
+   "g28:B",
+   "green",
+   []
+  ],
+  [
+   "ttin:IN4",
+   "g29:A",
+   "green",
+   []
+  ],
+  [
+   "ttin:IN5",
+   "g29:B",
+   "green",
+   []
+  ],
+  [
+   "ttin:IN6",
+   "g30:A",
+   "green",
+   []
+  ],
+  [
+   "ttin:IN7",
+   "g30:B",
+   "green",
+   []
+  ],
+  [
+   "g27:OUT",
+   "g31:A",
+   "green",
+   []
+  ],
+  [
+   "g28:OUT",
+   "g31:B",
+   "green",
+   []
+  ],
+  [
+   "g29:OUT",
+   "g32:A",
+   "green",
+   []
+  ],
+  [
+   "g30:OUT",
+   "g32:B",
+   "green",
+   []
+  ],
+  [
+   "g31:OUT",
+   "g33:A",
+   "green",
+   []
+  ],
+  [
+   "g32:OUT",
+   "g33:B",
+   "green",
+   []
+  ],
+  [
+   "g33:OUT",
+   "g34:IN",
+   "green",
+   []
+  ],
+  [
+   "ttin:IN0",
+   "g35:A",
+   "green",
+   []
+  ],
+  [
+   "ff22:NOTQ",
+   "g35:B",
+   "green",
+   []
+  ],
+  [
+   "ttin:IN1",
+   "g36:A",
+   "green",
+   []
+  ],
+  [
+   "ff23:NOTQ",
+   "g36:B",
+   "green",
+   []
+  ],
+  [
+   "ttin:IN2",
+   "g37:A",
+   "green",
+   []
+  ],
+  [
+   "ff24:NOTQ",
+   "g37:B",
+   "green",
+   []
+  ],
+  [
+   "ttin:IN3",
+   "g38:A",
+   "green",
+   []
+  ],
+  [
+   "ff25:NOTQ",
+   "g38:B",
+   "green",
+   []
+  ],
+  [
+   "ttin:IN4",
+   "g39:A",
+   "green",
+   []
+  ],
+  [
+   "ff26:NOTQ",
+   "g39:B",
+   "green",
+   []
+  ],
+  [
+   "ttin:IN5",
+   "g40:A",
+   "green",
+   []
+  ],
+  [
+   "ff27:NOTQ",
+   "g40:B",
+   "green",
+   []
+  ],
+  [
+   "ttin:IN6",
+   "g41:A",
+   "green",
+   []
+  ],
+  [
+   "ff28:NOTQ",
+   "g41:B",
+   "green",
+   []
+  ],
+  [
+   "ttin:IN7",
+   "g42:A",
+   "green",
+   []
+  ],
+  [
+   "ff29:NOTQ",
+   "g42:B",
+   "green",
+   []
+  ],
+  [
+   "ff30:Q",
+   "g43:A",
+   "green",
+   []
+  ],
+  [
+   "ff31:Q",
+   "g43:B",
+   "green",
+   []
+  ],
+  [
+   "g43:OUT",
+   "g44:A",
+   "green",
+   []
+  ],
+  [
+   "ff32:Q",
+   "g44:B",
+   "green",
+   []
+  ],
+  [
+   "g44:OUT",
+   "g45:IN",
+   "green",
+   []
+  ],
+  [
+   "ff33:Q",
+   "g46:A",
+   "green",
+   []
+  ],
+  [
+   "ff34:Q",
+   "g46:B",
+   "green",
+   []
+  ],
+  [
+   "g46:OUT",
+   "g47:A",
+   "green",
+   []
+  ],
+  [
+   "ff35:Q",
+   "g47:B",
+   "green",
+   []
+  ],
+  [
+   "g47:OUT",
+   "g48:IN",
+   "green",
+   []
+  ],
+  [
+   "ff4:Q",
+   "g49:A",
+   "green",
+   []
+  ],
+  [
+   "ff5:Q",
+   "g49:B",
+   "green",
+   []
+  ],
+  [
+   "g49:OUT",
+   "g50:A",
+   "green",
+   []
+  ],
+  [
+   "ff6:Q",
+   "g50:B",
+   "green",
+   []
+  ],
+  [
+   "ff8:Q",
+   "g51:A",
+   "green",
+   []
+  ],
+  [
+   "g45:OUT",
+   "g51:B",
+   "green",
+   []
+  ],
+  [
+   "g34:OUT",
+   "g52:A",
+   "green",
+   []
+  ],
+  [
+   "ff4:Q",
+   "g52:B",
+   "green",
+   []
+  ],
+  [
+   "g51:OUT",
+   "g53:A",
+   "green",
+   []
+  ],
+  [
+   "g52:OUT",
+   "g53:B",
+   "green",
+   []
+  ],
+  [
+   "ff30:Q",
+   "g54:A",
+   "green",
+   []
+  ],
+  [
+   "g21:OUT",
+   "g54:B",
+   "green",
+   []
+  ],
+  [
+   "g54:OUT",
+   "g55:A",
+   "green",
+   []
+  ],
+  [
+   "g48:OUT",
+   "g55:B",
+   "green",
+   []
+  ],
+  [
+   "ff8:NOTQ",
+   "g56:A",
+   "green",
+   []
+  ],
+  [
+   "g45:OUT",
+   "g56:B",
+   "green",
+   []
+  ],
+  [
+   "ff36:Q",
+   "g57:A",
+   "green",
+   []
+  ],
+  [
+   "g50:OUT",
+   "g57:B",
+   "green",
+   []
+  ],
+  [
+   "g56:OUT",
+   "g58:A",
+   "green",
+   []
+  ],
+  [
+   "g57:OUT",
+   "g58:B",
+   "green",
+   []
+  ],
+  [
+   "g21:OUT",
+   "g59:A",
+   "green",
+   []
+  ],
+  [
+   "g48:OUT",
+   "g59:B",
+   "green",
+   []
+  ],
+  [
+   "ff40:Q",
+   "g60:A",
+   "green",
+   []
+  ],
+  [
+   "ff41:Q",
+   "g60:B",
+   "green",
+   []
+  ],
+  [
+   "g60:OUT",
+   "g61:A",
+   "green",
+   []
+  ],
+  [
+   "g59:OUT",
+   "g61:B",
+   "green",
+   []
+  ],
+  [
+   "ff31:Q",
+   "g62:A",
+   "green",
+   []
+  ],
+  [
+   "ff8:Q",
+   "g62:B",
+   "green",
+   []
+  ],
+  [
+   "g62:OUT",
+   "g63:A",
+   "green",
+   []
+  ],
+  [
+   "g61:OUT",
+   "g63:B",
+   "green",
+   []
+  ],
+  [
+   "g50:OUT",
+   "g64:IN",
+   "green",
+   []
+  ],
+  [
+   "ff8:NOTQ",
+   "g65:A",
+   "green",
+   []
+  ],
+  [
+   "ff31:Q",
+   "g65:B",
+   "green",
+   []
+  ],
+  [
+   "g65:OUT",
+   "g66:A",
+   "green",
+   []
+  ],
+  [
+   "g64:OUT",
+   "g66:B",
+   "green",
+   []
+  ],
+  [
+   "ff32:Q",
+   "g67:A",
+   "green",
+   []
+  ],
+  [
+   "g48:OUT",
+   "g67:B",
+   "green",
+   []
+  ],
+  [
+   "g67:OUT",
+   "g68:A",
+   "green",
+   []
+  ],
+  [
+   "g34:OUT",
+   "g68:B",
+   "green",
+   []
+  ],
+  [
+   "g55:OUT",
+   "g69:IN",
+   "green",
+   []
+  ],
+  [
+   "ff30:Q",
+   "g70:A",
+   "green",
+   []
+  ],
+  [
+   "g69:OUT",
+   "g70:B",
+   "green",
+   []
+  ],
+  [
+   "g53:OUT",
+   "g71:A",
+   "green",
+   []
+  ],
+  [
+   "g70:OUT",
+   "g71:B",
+   "green",
+   []
+  ],
+  [
+   "ttin:RST_N",
+   "g72:A",
+   "green",
+   []
+  ],
+  [
+   "g71:OUT",
+   "g72:B",
+   "green",
+   []
+  ],
+  [
+   "g63:OUT",
+   "g73:IN",
+   "green",
+   []
+  ],
+  [
+   "g66:OUT",
+   "g74:IN",
+   "green",
+   []
+  ],
+  [
+   "ff31:Q",
+   "g75:A",
+   "green",
+   []
+  ],
+  [
+   "g73:OUT",
+   "g75:B",
+   "green",
+   []
+  ],
+  [
+   "g75:OUT",
+   "g76:A",
+   "green",
+   []
+  ],
+  [
+   "g74:OUT",
+   "g76:B",
+   "green",
+   []
+  ],
+  [
+   "g55:OUT",
+   "g77:A",
+   "green",
+   []
+  ],
+  [
+   "g58:OUT",
+   "g77:B",
+   "green",
+   []
+  ],
+  [
+   "g77:OUT",
+   "g78:A",
+   "green",
+   []
+  ],
+  [
+   "g76:OUT",
+   "g78:B",
+   "green",
+   []
+  ],
+  [
+   "ttin:RST_N",
+   "g79:A",
+   "green",
+   []
+  ],
+  [
+   "g78:OUT",
+   "g79:B",
+   "green",
+   []
+  ],
+  [
+   "g68:OUT",
+   "g80:IN",
+   "green",
+   []
+  ],
+  [
+   "ff32:Q",
+   "g81:A",
+   "green",
+   []
+  ],
+  [
+   "g80:OUT",
+   "g81:B",
+   "green",
+   []
+  ],
+  [
+   "g63:OUT",
+   "g82:A",
+   "green",
+   []
+  ],
+  [
+   "g81:OUT",
+   "g82:B",
+   "green",
+   []
+  ],
+  [
+   "ttin:RST_N",
+   "g83:A",
+   "green",
+   []
+  ],
+  [
+   "g82:OUT",
+   "g83:B",
+   "green",
+   []
+  ],
+  [
+   "ff34:Q",
+   "g84:A",
+   "green",
+   []
+  ],
+  [
+   "ff33:NOTQ",
+   "g84:B",
+   "green",
+   []
+  ],
+  [
+   "ff33:NOTQ",
+   "g85:A",
+   "green",
+   []
+  ],
+  [
+   "ff34:NOTQ",
+   "g85:B",
+   "green",
+   []
+  ],
+  [
+   "ff35:Q",
+   "g86:A",
+   "green",
+   []
+  ],
+  [
+   "g85:OUT",
+   "g86:B",
+   "green",
+   []
+  ],
+  [
+   "g21:OUT",
+   "g87:A",
+   "green",
+   []
+  ],
+  [
+   "g47:OUT",
+   "g87:B",
+   "green",
+   []
+  ],
+  [
+   "g44:OUT",
+   "g88:A",
+   "green",
+   []
+  ],
+  [
+   "g73:OUT",
+   "g88:B",
+   "green",
+   []
+  ],
+  [
+   "g87:OUT",
+   "g89:A",
+   "green",
+   []
+  ],
+  [
+   "g88:OUT",
+   "g89:B",
+   "green",
+   []
+  ],
+  [
+   "g53:OUT",
+   "g90:A",
+   "green",
+   []
+  ],
+  [
+   "g55:OUT",
+   "g90:B",
+   "green",
+   []
+  ],
+  [
+   "g63:OUT",
+   "g91:A",
+   "green",
+   []
+  ],
+  [
+   "g89:OUT",
+   "g91:B",
+   "green",
+   []
+  ],
+  [
+   "g90:OUT",
+   "g92:A",
+   "green",
+   []
+  ],
+  [
+   "g91:OUT",
+   "g92:B",
+   "green",
+   []
+  ],
+  [
+   "g92:OUT",
+   "g93:IN",
+   "green",
+   []
+  ],
+  [
+   "g53:OUT",
+   "g94:A",
+   "green",
+   []
+  ],
+  [
+   "ff9:NOTQ",
+   "g94:B",
+   "green",
+   []
+  ],
+  [
+   "g89:OUT",
+   "g95:A",
+   "green",
+   []
+  ],
+  [
+   "ff33:NOTQ",
+   "g95:B",
+   "green",
+   []
+  ],
+  [
+   "g93:OUT",
+   "g96:A",
+   "green",
+   []
+  ],
+  [
+   "ff33:Q",
+   "g96:B",
+   "green",
+   []
+  ],
+  [
+   "g94:OUT",
+   "g97:A",
+   "green",
+   []
+  ],
+  [
+   "g55:OUT",
+   "g97:B",
+   "green",
+   []
+  ],
+  [
+   "g95:OUT",
+   "g98:A",
+   "green",
+   []
+  ],
+  [
+   "g96:OUT",
+   "g98:B",
+   "green",
+   []
+  ],
+  [
+   "g97:OUT",
+   "g99:A",
+   "green",
+   []
+  ],
+  [
+   "g98:OUT",
+   "g99:B",
+   "green",
+   []
+  ],
+  [
+   "g53:OUT",
+   "g100:A",
+   "green",
+   []
+  ],
+  [
+   "g4:OUT",
+   "g100:B",
+   "green",
+   []
+  ],
+  [
+   "g89:OUT",
+   "g101:A",
+   "green",
+   []
+  ],
+  [
+   "g84:OUT",
+   "g101:B",
+   "green",
+   []
+  ],
+  [
+   "g93:OUT",
+   "g102:A",
+   "green",
+   []
+  ],
+  [
+   "ff34:Q",
+   "g102:B",
+   "green",
+   []
+  ],
+  [
+   "g100:OUT",
+   "g103:A",
+   "green",
+   []
+  ],
+  [
+   "g63:OUT",
+   "g103:B",
+   "green",
+   []
+  ],
+  [
+   "g101:OUT",
+   "g104:A",
+   "green",
+   []
+  ],
+  [
+   "g102:OUT",
+   "g104:B",
+   "green",
+   []
+  ],
+  [
+   "g103:OUT",
+   "g105:A",
+   "green",
+   []
+  ],
+  [
+   "g104:OUT",
+   "g105:B",
+   "green",
+   []
+  ],
+  [
+   "g53:OUT",
+   "g106:A",
+   "green",
+   []
+  ],
+  [
+   "g5:OUT",
+   "g106:B",
+   "green",
+   []
+  ],
+  [
+   "g89:OUT",
+   "g107:A",
+   "green",
+   []
+  ],
+  [
+   "g86:OUT",
+   "g107:B",
+   "green",
+   []
+  ],
+  [
+   "g93:OUT",
+   "g108:A",
+   "green",
+   []
+  ],
+  [
+   "ff35:Q",
+   "g108:B",
+   "green",
+   []
+  ],
+  [
+   "g106:OUT",
+   "g109:A",
+   "green",
+   []
+  ],
+  [
+   "g55:OUT",
+   "g109:B",
+   "green",
+   []
+  ],
+  [
+   "g107:OUT",
+   "g110:A",
+   "green",
+   []
+  ],
+  [
+   "g108:OUT",
+   "g110:B",
+   "green",
+   []
+  ],
+  [
+   "g109:OUT",
+   "g111:A",
+   "green",
+   []
+  ],
+  [
+   "g110:OUT",
+   "g111:B",
+   "green",
+   []
+  ],
+  [
+   "g53:OUT",
+   "g112:A",
+   "green",
+   []
+  ],
+  [
+   "g58:OUT",
+   "g112:B",
+   "green",
+   []
+  ],
+  [
+   "g112:OUT",
+   "g113:IN",
+   "green",
+   []
+  ],
+  [
+   "g53:OUT",
+   "g114:A",
+   "green",
+   []
+  ],
+  [
+   "ff19:Q",
+   "g114:B",
+   "green",
+   []
+  ],
+  [
+   "g58:OUT",
+   "g115:A",
+   "green",
+   []
+  ],
+  [
+   "ff4:Q",
+   "g115:B",
+   "green",
+   []
+  ],
+  [
+   "g113:OUT",
+   "g116:A",
+   "green",
+   []
+  ],
+  [
+   "ff37:Q",
+   "g116:B",
+   "green",
+   []
+  ],
+  [
+   "g114:OUT",
+   "g117:A",
+   "green",
+   []
+  ],
+  [
+   "g115:OUT",
+   "g117:B",
+   "green",
+   []
+  ],
+  [
+   "g117:OUT",
+   "g118:A",
+   "green",
+   []
+  ],
+  [
+   "g116:OUT",
+   "g118:B",
+   "green",
+   []
+  ],
+  [
+   "g53:OUT",
+   "g119:A",
+   "green",
+   []
+  ],
+  [
+   "ff20:Q",
+   "g119:B",
+   "green",
+   []
+  ],
+  [
+   "g58:OUT",
+   "g120:A",
+   "green",
+   []
+  ],
+  [
+   "ff5:Q",
+   "g120:B",
+   "green",
+   []
+  ],
+  [
+   "g113:OUT",
+   "g121:A",
+   "green",
+   []
+  ],
+  [
+   "ff38:Q",
+   "g121:B",
+   "green",
+   []
+  ],
+  [
+   "g119:OUT",
+   "g122:A",
+   "green",
+   []
+  ],
+  [
+   "g120:OUT",
+   "g122:B",
+   "green",
+   []
+  ],
+  [
+   "g122:OUT",
+   "g123:A",
+   "green",
+   []
+  ],
+  [
+   "g121:OUT",
+   "g123:B",
+   "green",
+   []
+  ],
+  [
+   "g53:OUT",
+   "g124:A",
+   "green",
+   []
+  ],
+  [
+   "ff21:Q",
+   "g124:B",
+   "green",
+   []
+  ],
+  [
+   "g58:OUT",
+   "g125:A",
+   "green",
+   []
+  ],
+  [
+   "ff6:Q",
+   "g125:B",
+   "green",
+   []
+  ],
+  [
+   "g113:OUT",
+   "g126:A",
+   "green",
+   []
+  ],
+  [
+   "ff39:Q",
+   "g126:B",
+   "green",
+   []
+  ],
+  [
+   "g124:OUT",
+   "g127:A",
+   "green",
+   []
+  ],
+  [
+   "g125:OUT",
+   "g127:B",
+   "green",
+   []
+  ],
+  [
+   "g127:OUT",
+   "g128:A",
+   "green",
+   []
+  ],
+  [
+   "g126:OUT",
+   "g128:B",
+   "green",
+   []
+  ],
+  [
+   "ff37:Q",
+   "g129:A",
+   "green",
+   []
+  ],
+  [
+   "ff38:NOTQ",
+   "g129:B",
+   "green",
+   []
+  ],
+  [
+   "g129:OUT",
+   "g130:A",
+   "green",
+   []
+  ],
+  [
+   "ff39:NOTQ",
+   "g130:B",
+   "green",
+   []
+  ],
+  [
+   "ff37:NOTQ",
+   "g131:A",
+   "green",
+   []
+  ],
+  [
+   "ff38:Q",
+   "g131:B",
+   "green",
+   []
+  ],
+  [
+   "g131:OUT",
+   "g132:A",
+   "green",
+   []
+  ],
+  [
+   "ff39:NOTQ",
+   "g132:B",
+   "green",
+   []
+  ],
+  [
+   "ff37:Q",
+   "g133:A",
+   "green",
+   []
+  ],
+  [
+   "ff38:Q",
+   "g133:B",
+   "green",
+   []
+  ],
+  [
+   "g133:OUT",
+   "g134:A",
+   "green",
+   []
+  ],
+  [
+   "ff39:NOTQ",
+   "g134:B",
+   "green",
+   []
+  ],
+  [
+   "ff37:NOTQ",
+   "g135:A",
+   "green",
+   []
+  ],
+  [
+   "ff38:NOTQ",
+   "g135:B",
+   "green",
+   []
+  ],
+  [
+   "g135:OUT",
+   "g136:A",
+   "green",
+   []
+  ],
+  [
+   "ff39:Q",
+   "g136:B",
+   "green",
+   []
+  ],
+  [
+   "g129:OUT",
+   "g137:A",
+   "green",
+   []
+  ],
+  [
+   "ff39:Q",
+   "g137:B",
+   "green",
+   []
+  ],
+  [
+   "g131:OUT",
+   "g138:A",
+   "green",
+   []
+  ],
+  [
+   "ff39:Q",
+   "g138:B",
+   "green",
+   []
+  ],
+  [
+   "g133:OUT",
+   "g139:A",
+   "green",
+   []
+  ],
+  [
+   "ff39:Q",
+   "g139:B",
+   "green",
+   []
+  ],
+  [
+   "g44:OUT",
+   "g140:A",
+   "green",
+   []
+  ],
+  [
+   "g58:OUT",
+   "g140:B",
+   "green",
+   []
+  ],
+  [
+   "ttin:RST_N",
+   "g141:A",
+   "green",
+   []
+  ],
+  [
+   "g140:OUT",
+   "g141:B",
+   "green",
+   []
+  ],
+  [
+   "ff42:Q",
+   "g142:A",
+   "green",
+   []
+  ],
+  [
+   "ff43:Q",
+   "g142:B",
+   "green",
+   []
+  ],
+  [
+   "ff31:Q",
+   "g143:A",
+   "green",
+   []
+  ],
+  [
+   "ff40:NOTQ",
+   "g143:B",
+   "green",
+   []
+  ],
+  [
+   "g143:OUT",
+   "g144:A",
+   "green",
+   []
+  ],
+  [
+   "ff41:NOTQ",
+   "g144:B",
+   "green",
+   []
+  ],
+  [
+   "g35:OUT",
+   "g145:A",
+   "green",
+   []
+  ],
+  [
+   "g130:OUT",
+   "g145:B",
+   "green",
+   []
+  ],
+  [
+   "g36:OUT",
+   "g146:A",
+   "green",
+   []
+  ],
+  [
+   "g132:OUT",
+   "g146:B",
+   "green",
+   []
+  ],
+  [
+   "g37:OUT",
+   "g147:A",
+   "green",
+   []
+  ],
+  [
+   "g134:OUT",
+   "g147:B",
+   "green",
+   []
+  ],
+  [
+   "g38:OUT",
+   "g148:A",
+   "green",
+   []
+  ],
+  [
+   "g136:OUT",
+   "g148:B",
+   "green",
+   []
+  ],
+  [
+   "g39:OUT",
+   "g149:A",
+   "green",
+   []
+  ],
+  [
+   "g137:OUT",
+   "g149:B",
+   "green",
+   []
+  ],
+  [
+   "g40:OUT",
+   "g150:A",
+   "green",
+   []
+  ],
+  [
+   "g138:OUT",
+   "g150:B",
+   "green",
+   []
+  ],
+  [
+   "g41:OUT",
+   "g151:A",
+   "green",
+   []
+  ],
+  [
+   "g139:OUT",
+   "g151:B",
+   "green",
+   []
+  ],
+  [
+   "g145:OUT",
+   "g152:A",
+   "green",
+   []
+  ],
+  [
+   "g146:OUT",
+   "g152:B",
+   "green",
+   []
+  ],
+  [
+   "g147:OUT",
+   "g153:A",
+   "green",
+   []
+  ],
+  [
+   "g148:OUT",
+   "g153:B",
+   "green",
+   []
+  ],
+  [
+   "g149:OUT",
+   "g154:A",
+   "green",
+   []
+  ],
+  [
+   "g150:OUT",
+   "g154:B",
+   "green",
+   []
+  ],
+  [
+   "g152:OUT",
+   "g155:A",
+   "green",
+   []
+  ],
+  [
+   "g153:OUT",
+   "g155:B",
+   "green",
+   []
+  ],
+  [
+   "g154:OUT",
+   "g156:A",
+   "green",
+   []
+  ],
+  [
+   "g151:OUT",
+   "g156:B",
+   "green",
+   []
+  ],
+  [
+   "g155:OUT",
+   "g157:A",
+   "green",
+   []
+  ],
+  [
+   "g156:OUT",
+   "g157:B",
+   "green",
+   []
+  ],
+  [
+   "g130:OUT",
+   "g158:IN",
+   "green",
+   []
+  ],
+  [
+   "g35:OUT",
+   "g159:A",
+   "green",
+   []
+  ],
+  [
+   "g158:OUT",
+   "g159:B",
+   "green",
+   []
+  ],
+  [
+   "g132:OUT",
+   "g160:IN",
+   "green",
+   []
+  ],
+  [
+   "g36:OUT",
+   "g161:A",
+   "green",
+   []
+  ],
+  [
+   "g160:OUT",
+   "g161:B",
+   "green",
+   []
+  ],
+  [
+   "g134:OUT",
+   "g162:IN",
+   "green",
+   []
+  ],
+  [
+   "g37:OUT",
+   "g163:A",
+   "green",
+   []
+  ],
+  [
+   "g162:OUT",
+   "g163:B",
+   "green",
+   []
+  ],
+  [
+   "g136:OUT",
+   "g164:IN",
+   "green",
+   []
+  ],
+  [
+   "g38:OUT",
+   "g165:A",
+   "green",
+   []
+  ],
+  [
+   "g164:OUT",
+   "g165:B",
+   "green",
+   []
+  ],
+  [
+   "g137:OUT",
+   "g166:IN",
+   "green",
+   []
+  ],
+  [
+   "g39:OUT",
+   "g167:A",
+   "green",
+   []
+  ],
+  [
+   "g166:OUT",
+   "g167:B",
+   "green",
+   []
+  ],
+  [
+   "g138:OUT",
+   "g168:IN",
+   "green",
+   []
+  ],
+  [
+   "g40:OUT",
+   "g169:A",
+   "green",
+   []
+  ],
+  [
+   "g168:OUT",
+   "g169:B",
+   "green",
+   []
+  ],
+  [
+   "g139:OUT",
+   "g170:IN",
+   "green",
+   []
+  ],
+  [
+   "g41:OUT",
+   "g171:A",
+   "green",
+   []
+  ],
+  [
+   "g170:OUT",
+   "g171:B",
+   "green",
+   []
+  ],
+  [
+   "g159:OUT",
+   "g172:A",
+   "green",
+   []
+  ],
+  [
+   "g161:OUT",
+   "g172:B",
+   "green",
+   []
+  ],
+  [
+   "g163:OUT",
+   "g173:A",
+   "green",
+   []
+  ],
+  [
+   "g165:OUT",
+   "g173:B",
+   "green",
+   []
+  ],
+  [
+   "g167:OUT",
+   "g174:A",
+   "green",
+   []
+  ],
+  [
+   "g169:OUT",
+   "g174:B",
+   "green",
+   []
+  ],
+  [
+   "g171:OUT",
+   "g175:A",
+   "green",
+   []
+  ],
+  [
+   "g42:OUT",
+   "g175:B",
+   "green",
+   []
+  ],
+  [
+   "g172:OUT",
+   "g176:A",
+   "green",
+   []
+  ],
+  [
+   "g173:OUT",
+   "g176:B",
+   "green",
+   []
+  ],
+  [
+   "g174:OUT",
+   "g177:A",
+   "green",
+   []
+  ],
+  [
+   "g175:OUT",
+   "g177:B",
+   "green",
+   []
+  ],
+  [
+   "g176:OUT",
+   "g178:A",
+   "green",
+   []
+  ],
+  [
+   "g177:OUT",
+   "g178:B",
+   "green",
+   []
+  ],
+  [
+   "g142:OUT",
+   "g179:IN",
+   "green",
+   []
+  ],
+  [
+   "g144:OUT",
+   "g180:A",
+   "green",
+   []
+  ],
+  [
+   "ff7:NOTQ",
+   "g180:B",
+   "green",
+   []
+  ],
+  [
+   "g180:OUT",
+   "g181:A",
+   "green",
+   []
+  ],
+  [
+   "g179:OUT",
+   "g181:B",
+   "green",
+   []
+  ],
+  [
+   "g77:OUT",
+   "g182:A",
+   "green",
+   []
+  ],
+  [
+   "g33:OUT",
+   "g182:B",
+   "green",
+   []
+  ],
+  [
+   "ff42:Q",
+   "g183:A",
+   "green",
+   []
+  ],
+  [
+   "g182:OUT",
+   "g183:B",
+   "green",
+   []
+  ],
+  [
+   "g141:OUT",
+   "g184:A",
+   "green",
+   []
+  ],
+  [
+   "g183:OUT",
+   "g184:B",
+   "green",
+   []
+  ],
+  [
+   "g144:OUT",
+   "g185:A",
+   "green",
+   []
+  ],
+  [
+   "ff7:Q",
+   "g185:B",
+   "green",
+   []
+  ],
+  [
+   "ff41:Q",
+   "g186:A",
+   "green",
+   []
+  ],
+  [
+   "g185:OUT",
+   "g186:B",
+   "green",
+   []
+  ],
+  [
+   "g141:OUT",
+   "g187:A",
+   "green",
+   []
+  ],
+  [
+   "g186:OUT",
+   "g187:B",
+   "green",
+   []
+  ],
+  [
+   "g178:OUT",
+   "g188:IN",
+   "green",
+   []
+  ],
+  [
+   "g181:OUT",
+   "g189:A",
+   "green",
+   []
+  ],
+  [
+   "g157:OUT",
+   "g189:B",
+   "green",
+   []
+  ],
+  [
+   "g189:OUT",
+   "g190:A",
+   "green",
+   []
+  ],
+  [
+   "g188:OUT",
+   "g190:B",
+   "green",
+   []
+  ],
+  [
+   "ff40:Q",
+   "g191:A",
+   "green",
+   []
+  ],
+  [
+   "g190:OUT",
+   "g191:B",
+   "green",
+   []
+  ],
+  [
+   "g141:OUT",
+   "g192:A",
+   "green",
+   []
+  ],
+  [
+   "g191:OUT",
+   "g192:B",
+   "green",
+   []
+  ],
+  [
+   "g181:OUT",
+   "g193:A",
+   "green",
+   []
+  ],
+  [
+   "g178:OUT",
+   "g193:B",
+   "green",
+   []
+  ],
+  [
+   "ff43:Q",
+   "g194:A",
+   "green",
+   []
+  ],
+  [
+   "g193:OUT",
+   "g194:B",
+   "green",
+   []
+  ],
+  [
+   "g141:OUT",
+   "g195:A",
+   "green",
+   []
+  ],
+  [
+   "g194:OUT",
+   "g195:B",
+   "green",
+   []
+  ],
+  [
+   "ff31:Q",
+   "g196:A",
+   "green",
+   []
+  ],
+  [
+   "ff32:Q",
+   "g196:B",
+   "green",
+   []
+  ],
+  [
+   "ff8:Q",
+   "g197:A",
+   "green",
+   []
+  ],
+  [
+   "ff37:Q",
+   "g197:B",
+   "green",
+   []
+  ],
+  [
+   "g197:OUT",
+   "g198:A",
+   "green",
+   []
+  ],
+  [
+   "g196:OUT",
+   "g198:B",
+   "green",
+   []
+  ],
+  [
+   "g56:OUT",
+   "g199:A",
+   "green",
+   []
+  ],
+  [
+   "g34:OUT",
+   "g199:B",
+   "green",
+   []
+  ],
+  [
+   "g198:OUT",
+   "g200:A",
+   "green",
+   []
+  ],
+  [
+   "g199:OUT",
+   "g200:B",
+   "green",
+   []
+  ],
+  [
+   "ff8:Q",
+   "g201:A",
+   "green",
+   []
+  ],
+  [
+   "ff38:Q",
+   "g201:B",
+   "green",
+   []
+  ],
+  [
+   "g201:OUT",
+   "g202:A",
+   "green",
+   []
+  ],
+  [
+   "g196:OUT",
+   "g202:B",
+   "green",
+   []
+  ],
+  [
+   "ff8:Q",
+   "g203:A",
+   "green",
+   []
+  ],
+  [
+   "ff39:Q",
+   "g203:B",
+   "green",
+   []
+  ],
+  [
+   "g203:OUT",
+   "g204:A",
+   "green",
+   []
+  ],
+  [
+   "g196:OUT",
+   "g204:B",
+   "green",
+   []
+  ],
+  [
+   "g45:OUT",
+   "g205:A",
+   "green",
+   []
+  ],
+  [
+   "ff30:Q",
+   "g205:B",
+   "green",
+   []
+  ],
+  [
+   "ff40:NOTQ",
+   "g206:A",
+   "green",
+   []
+  ],
+  [
+   "ff42:NOTQ",
+   "g206:B",
+   "green",
+   []
+  ],
+  [
+   "ff43:NOTQ",
+   "g207:A",
+   "green",
+   []
+  ],
+  [
+   "ff41:NOTQ",
+   "g207:B",
+   "green",
+   []
+  ],
+  [
+   "g206:OUT",
+   "g208:A",
+   "green",
+   []
+  ],
+  [
+   "g207:OUT",
+   "g208:B",
+   "green",
+   []
+  ],
+  [
+   "ff40:NOTQ",
+   "g209:A",
+   "green",
+   []
+  ],
+  [
+   "ff42:Q",
+   "g209:B",
+   "green",
+   []
+  ],
+  [
+   "g206:OUT",
+   "g210:A",
+   "green",
+   []
+  ],
+  [
+   "ff43:Q",
+   "g210:B",
+   "green",
+   []
+  ],
+  [
+   "ff43:NOTQ",
+   "g211:A",
+   "green",
+   []
+  ],
+  [
+   "ff41:Q",
+   "g211:B",
+   "green",
+   []
+  ],
+  [
+   "g206:OUT",
+   "g212:A",
+   "green",
+   []
+  ],
+  [
+   "g211:OUT",
+   "g212:B",
+   "green",
+   []
+  ],
+  [
+   "ff31:Q",
+   "g213:A",
+   "green",
+   []
+  ],
+  [
+   "g208:OUT",
+   "g213:B",
+   "green",
+   []
+  ],
+  [
+   "g205:OUT",
+   "g214:A",
+   "green",
+   []
+  ],
+  [
+   "g34:OUT",
+   "g214:B",
+   "green",
+   []
+  ],
+  [
+   "ff32:Q",
+   "g215:A",
+   "green",
+   []
+  ],
+  [
+   "g208:OUT",
+   "g215:B",
+   "green",
+   []
+  ],
+  [
+   "g214:OUT",
+   "g216:A",
+   "green",
+   []
+  ],
+  [
+   "g215:OUT",
+   "g216:B",
+   "green",
+   []
+  ],
+  [
+   "g213:OUT",
+   "g217:A",
+   "green",
+   []
+  ],
+  [
+   "g130:OUT",
+   "g217:B",
+   "green",
+   []
+  ],
+  [
+   "g213:OUT",
+   "g218:A",
+   "green",
+   []
+  ],
+  [
+   "g132:OUT",
+   "g218:B",
+   "green",
+   []
+  ],
+  [
+   "g213:OUT",
+   "g219:A",
+   "green",
+   []
+  ],
+  [
+   "g134:OUT",
+   "g219:B",
+   "green",
+   []
+  ],
+  [
+   "g213:OUT",
+   "g220:A",
+   "green",
+   []
+  ],
+  [
+   "g136:OUT",
+   "g220:B",
+   "green",
+   []
+  ],
+  [
+   "g213:OUT",
+   "g221:A",
+   "green",
+   []
+  ],
+  [
+   "g137:OUT",
+   "g221:B",
+   "green",
+   []
+  ],
+  [
+   "g213:OUT",
+   "g222:A",
+   "green",
+   []
+  ],
+  [
+   "g138:OUT",
+   "g222:B",
+   "green",
+   []
+  ],
+  [
+   "g213:OUT",
+   "g223:A",
+   "green",
+   []
+  ],
+  [
+   "g139:OUT",
+   "g223:B",
+   "green",
+   []
+  ],
+  [
+   "g218:OUT",
+   "g224:A",
+   "green",
+   []
+  ],
+  [
+   "g219:OUT",
+   "g224:B",
+   "green",
+   []
+  ],
+  [
+   "g221:OUT",
+   "g225:A",
+   "green",
+   []
+  ],
+  [
+   "g222:OUT",
+   "g225:B",
+   "green",
+   []
+  ],
+  [
+   "g223:OUT",
+   "g226:A",
+   "green",
+   []
+  ],
+  [
+   "g209:OUT",
+   "g226:B",
+   "green",
+   []
+  ],
+  [
+   "g224:OUT",
+   "g227:A",
+   "green",
+   []
+  ],
+  [
+   "g225:OUT",
+   "g227:B",
+   "green",
+   []
+  ],
+  [
+   "g226:OUT",
+   "g228:A",
+   "green",
+   []
+  ],
+  [
+   "g210:OUT",
+   "g228:B",
+   "green",
+   []
+  ],
+  [
+   "g227:OUT",
+   "g229:A",
+   "green",
+   []
+  ],
+  [
+   "g228:OUT",
+   "g229:B",
+   "green",
+   []
+  ],
+  [
+   "g217:OUT",
+   "g230:A",
+   "green",
+   []
+  ],
+  [
+   "g218:OUT",
+   "g230:B",
+   "green",
+   []
+  ],
+  [
+   "g219:OUT",
+   "g231:A",
+   "green",
+   []
+  ],
+  [
+   "g220:OUT",
+   "g231:B",
+   "green",
+   []
+  ],
+  [
+   "g223:OUT",
+   "g232:A",
+   "green",
+   []
+  ],
+  [
+   "ff40:Q",
+   "g232:B",
+   "green",
+   []
+  ],
+  [
+   "g230:OUT",
+   "g233:A",
+   "green",
+   []
+  ],
+  [
+   "g231:OUT",
+   "g233:B",
+   "green",
+   []
+  ],
+  [
+   "g233:OUT",
+   "g234:A",
+   "green",
+   []
+  ],
+  [
+   "g232:OUT",
+   "g234:B",
+   "green",
+   []
+  ],
+  [
+   "g217:OUT",
+   "g235:A",
+   "green",
+   []
+  ],
+  [
+   "g219:OUT",
+   "g235:B",
+   "green",
+   []
+  ],
+  [
+   "g220:OUT",
+   "g236:A",
+   "green",
+   []
+  ],
+  [
+   "g221:OUT",
+   "g236:B",
+   "green",
+   []
+  ],
+  [
+   "g222:OUT",
+   "g237:A",
+   "green",
+   []
+  ],
+  [
+   "g223:OUT",
+   "g237:B",
+   "green",
+   []
+  ],
+  [
+   "g235:OUT",
+   "g238:A",
+   "green",
+   []
+  ],
+  [
+   "g236:OUT",
+   "g238:B",
+   "green",
+   []
+  ],
+  [
+   "g237:OUT",
+   "g239:A",
+   "green",
+   []
+  ],
+  [
+   "ff40:Q",
+   "g239:B",
+   "green",
+   []
+  ],
+  [
+   "g238:OUT",
+   "g240:A",
+   "green",
+   []
+  ],
+  [
+   "g239:OUT",
+   "g240:B",
+   "green",
+   []
+  ],
+  [
+   "ff40:Q",
+   "g241:A",
+   "green",
+   []
+  ],
+  [
+   "g209:OUT",
+   "g241:B",
+   "green",
+   []
+  ],
+  [
+   "g241:OUT",
+   "g242:A",
+   "green",
+   []
+  ],
+  [
+   "g212:OUT",
+   "g242:B",
+   "green",
+   []
+  ],
+  [
+   "g227:OUT",
+   "g243:A",
+   "green",
+   []
+  ],
+  [
+   "g242:OUT",
+   "g243:B",
+   "green",
+   []
+  ],
+  [
+   "g218:OUT",
+   "g244:A",
+   "green",
+   []
+  ],
+  [
+   "g222:OUT",
+   "g244:B",
+   "green",
+   []
+  ],
+  [
+   "g209:OUT",
+   "g245:A",
+   "green",
+   []
+  ],
+  [
+   "g210:OUT",
+   "g245:B",
+   "green",
+   []
+  ],
+  [
+   "g244:OUT",
+   "g246:A",
+   "green",
+   []
+  ],
+  [
+   "g245:OUT",
+   "g246:B",
+   "green",
+   []
+  ],
+  [
+   "g246:OUT",
+   "g247:A",
+   "green",
+   []
+  ],
+  [
+   "g212:OUT",
+   "g247:B",
+   "green",
+   []
+  ],
+  [
+   "g222:OUT",
+   "g248:A",
+   "green",
+   []
+  ],
+  [
+   "ff40:Q",
+   "g248:B",
+   "green",
+   []
+  ],
+  [
+   "g236:OUT",
+   "g249:A",
+   "green",
+   []
+  ],
+  [
+   "g248:OUT",
+   "g249:B",
+   "green",
+   []
+  ],
+  [
+   "g245:OUT",
+   "g250:A",
+   "green",
+   []
+  ],
+  [
+   "g212:OUT",
+   "g250:B",
+   "green",
+   []
+  ],
+  [
+   "g249:OUT",
+   "g251:A",
+   "green",
+   []
+  ],
+  [
+   "g250:OUT",
+   "g251:B",
+   "green",
+   []
+  ],
+  [
+   "g224:OUT",
+   "g252:A",
+   "green",
+   []
+  ],
+  [
+   "g236:OUT",
+   "g252:B",
+   "green",
+   []
+  ],
+  [
+   "g248:OUT",
+   "g253:A",
+   "green",
+   []
+  ],
+  [
+   "g245:OUT",
+   "g253:B",
+   "green",
+   []
+  ],
+  [
+   "g252:OUT",
+   "g254:A",
+   "green",
+   []
+  ],
+  [
+   "g253:OUT",
+   "g254:B",
+   "green",
+   []
+  ],
+  [
+   "g254:OUT",
+   "g255:A",
+   "green",
+   []
+  ],
+  [
+   "g216:OUT",
+   "g255:B",
+   "green",
+   []
+  ],
+  [
+   "ttio4:IN",
+   "ff0:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff0:CLK",
+   "blue",
+   []
+  ],
+  [
+   "ttio5:IN",
+   "ff1:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff1:CLK",
+   "blue",
+   []
+  ],
+  [
+   "ttio6:IN",
+   "ff2:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff2:CLK",
+   "blue",
+   []
+  ],
+  [
+   "ttio7:IN",
+   "ff3:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff3:CLK",
+   "blue",
+   []
+  ],
+  [
+   "ff0:Q",
+   "ff4:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff4:CLK",
+   "blue",
+   []
+  ],
+  [
+   "ff1:Q",
+   "ff5:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff5:CLK",
+   "blue",
+   []
+  ],
+  [
+   "ff2:Q",
+   "ff6:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff6:CLK",
+   "blue",
+   []
+  ],
+  [
+   "ff3:Q",
+   "ff7:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff7:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g3:OUT",
+   "ff8:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff8:CLK",
+   "blue",
+   []
+  ],
+  [
+   "ff9:NOTQ",
+   "ff9:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff9:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g4:OUT",
+   "ff10:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff10:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g6:OUT",
+   "ff11:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff11:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g8:OUT",
+   "ff12:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff12:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g10:OUT",
+   "ff13:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff13:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g12:OUT",
+   "ff14:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff14:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g14:OUT",
+   "ff15:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff15:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g16:OUT",
+   "ff16:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff16:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g18:OUT",
+   "ff17:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff17:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g20:OUT",
+   "ff18:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff18:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g24:OUT",
+   "ff19:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff19:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g25:OUT",
+   "ff20:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff20:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g26:OUT",
+   "ff21:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff21:CLK",
+   "blue",
+   []
+  ],
+  [
+   "ttin:IN0",
+   "ff22:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff22:CLK",
+   "blue",
+   []
+  ],
+  [
+   "ttin:IN1",
+   "ff23:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff23:CLK",
+   "blue",
+   []
+  ],
+  [
+   "ttin:IN2",
+   "ff24:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff24:CLK",
+   "blue",
+   []
+  ],
+  [
+   "ttin:IN3",
+   "ff25:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff25:CLK",
+   "blue",
+   []
+  ],
+  [
+   "ttin:IN4",
+   "ff26:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff26:CLK",
+   "blue",
+   []
+  ],
+  [
+   "ttin:IN5",
+   "ff27:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff27:CLK",
+   "blue",
+   []
+  ],
+  [
+   "ttin:IN6",
+   "ff28:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff28:CLK",
+   "blue",
+   []
+  ],
+  [
+   "ttin:IN7",
+   "ff29:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff29:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g72:OUT",
+   "ff30:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff30:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g79:OUT",
+   "ff31:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff31:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g83:OUT",
+   "ff32:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff32:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g99:OUT",
+   "ff33:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff33:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g105:OUT",
+   "ff34:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff34:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g111:OUT",
+   "ff35:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff35:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g50:OUT",
+   "ff36:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff36:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g118:OUT",
+   "ff37:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff37:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g123:OUT",
+   "ff38:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff38:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g128:OUT",
+   "ff39:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff39:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g192:OUT",
+   "ff40:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff40:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g187:OUT",
+   "ff41:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff41:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g184:OUT",
+   "ff42:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff42:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g195:OUT",
+   "ff43:D",
+   "green",
+   []
+  ],
+  [
+   "ttin:CLK",
+   "ff43:CLK",
+   "blue",
+   []
+  ],
+  [
+   "g200:OUT",
+   "ttio0:OUT",
+   "green",
+   []
+  ],
+  [
+   "vccL:VCC",
+   "ttio0:OE",
+   "green",
+   []
+  ],
+  [
+   "gndL:GND",
+   "ttio4:OUT",
+   "green",
+   []
+  ],
+  [
+   "gndL:GND",
+   "ttio4:OE",
+   "green",
+   []
+  ],
+  [
+   "g202:OUT",
+   "ttio1:OUT",
+   "green",
+   []
+  ],
+  [
+   "vccL:VCC",
+   "ttio1:OE",
+   "green",
+   []
+  ],
+  [
+   "gndL:GND",
+   "ttio5:OUT",
+   "green",
+   []
+  ],
+  [
+   "gndL:GND",
+   "ttio5:OE",
+   "green",
+   []
+  ],
+  [
+   "g204:OUT",
+   "ttio2:OUT",
+   "green",
+   []
+  ],
+  [
+   "vccL:VCC",
+   "ttio2:OE",
+   "green",
+   []
+  ],
+  [
+   "gndL:GND",
+   "ttio6:OUT",
+   "green",
+   []
+  ],
+  [
+   "gndL:GND",
+   "ttio6:OE",
+   "green",
+   []
+  ],
+  [
+   "ff40:Q",
+   "ttio3:OUT",
+   "green",
+   []
+  ],
+  [
+   "vccL:VCC",
+   "ttio3:OE",
+   "green",
+   []
+  ],
+  [
+   "gndL:GND",
+   "ttio7:OUT",
+   "green",
+   []
+  ],
+  [
+   "gndL:GND",
+   "ttio7:OE",
+   "green",
+   []
+  ],
+  [
+   "g229:OUT",
+   "ttout:OUT0",
+   "green",
+   []
+  ],
+  [
+   "g234:OUT",
+   "ttout:OUT1",
+   "green",
+   []
+  ],
+  [
+   "g240:OUT",
+   "ttout:OUT2",
+   "green",
+   []
+  ],
+  [
+   "g243:OUT",
+   "ttout:OUT3",
+   "green",
+   []
+  ],
+  [
+   "g247:OUT",
+   "ttout:OUT4",
+   "green",
+   []
+  ],
+  [
+   "g251:OUT",
+   "ttout:OUT5",
+   "green",
+   []
+  ],
+  [
+   "g255:OUT",
+   "ttout:OUT6",
+   "green",
+   []
+  ],
+  [
+   "ff8:Q",
+   "ttout:OUT7",
+   "green",
+   []
+  ]
+ ],
+ "dependencies": {}
 }
