@@ -1,0 +1,261 @@
+132. Printing statistics.
+
+=== $paramod\carry_chain\N=s32'00000000000000000000000000110010 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      102        - wires
+      151        - wire bits
+        2        - public wires
+       51        - public wire bits
+        2        - ports
+       51        - port bits
+      150  4500.16 cells
+       50  3622.08   gf180mcu_fd_sc_mcu7t5v0__addf_1
+       50   439.04   gf180mcu_fd_sc_mcu7t5v0__tieh
+       50   439.04   gf180mcu_fd_sc_mcu7t5v0__tiel
+
+   Chip area for module '$paramod\carry_chain\N=s32'00000000000000000000000000110010': 4500.160000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== inv ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        2        - wires
+        2        - wire bits
+        2        - public wires
+        2        - public wire bits
+        2        - ports
+        2        - port bits
+        1    8.781 cells
+        1    8.781   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+
+   Chip area for module '\inv': 8.780800
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== pulse_gen ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        5        - wires
+        5        - wire bits
+        4        - public wires
+        4        - public wire bits
+        3        - ports
+        3        - port bits
+        3   85.613 cells
+        1    8.781   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+        1   63.661   gf180mcu_fd_sc_mcu7t5v0__dffq_1
+        1   13.171   gf180mcu_fd_sc_mcu7t5v0__nor2_1
+
+   Chip area for module '\pulse_gen': 85.612800
+     of which used for sequential elements: 63.660800 (74.36%)
+
+=== ro ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        5        - wires
+        5        - wire bits
+        5        - public wires
+        5        - public wire bits
+        2        - ports
+        2        - port bits
+        1   17.562 cells
+        1   17.562   gf180mcu_fd_sc_mcu7t5v0__and2_1
+        3        - submodules
+        3        -   inv
+
+   Chip area for module '\ro': 17.561600
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== tdc ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      285        - wires
+      290        - wire bits
+      116        - public wires
+      121        - public wire bits
+        6        - ports
+       11        - port bits
+      235 7.78E+03 cells
+        3   52.685   gf180mcu_fd_sc_mcu7t5v0__and2_1
+        4   87.808   gf180mcu_fd_sc_mcu7t5v0__and3_1
+        3   72.442   gf180mcu_fd_sc_mcu7t5v0__and4_1
+        1   21.952   gf180mcu_fd_sc_mcu7t5v0__aoi211_1
+        7  122.931   gf180mcu_fd_sc_mcu7t5v0__aoi21_1
+       34 1.04E+03   gf180mcu_fd_sc_mcu7t5v0__aoi222_1
+       16  316.109   gf180mcu_fd_sc_mcu7t5v0__aoi22_1
+       43  377.574   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+       64 4.78E+03   gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+        1   39.514   gf180mcu_fd_sc_mcu7t5v0__dlyb_2
+        1   32.928   gf180mcu_fd_sc_mcu7t5v0__mux2_2
+       33  362.208   gf180mcu_fd_sc_mcu7t5v0__nand2_1
+        3   46.099   gf180mcu_fd_sc_mcu7t5v0__nand3_1
+        1   19.757   gf180mcu_fd_sc_mcu7t5v0__nand4_1
+        6   79.027   gf180mcu_fd_sc_mcu7t5v0__nor2_1
+        4   70.246   gf180mcu_fd_sc_mcu7t5v0__nor3_1
+        1   21.952   gf180mcu_fd_sc_mcu7t5v0__nor4_1
+        1   21.952   gf180mcu_fd_sc_mcu7t5v0__oai211_1
+        1   17.562   gf180mcu_fd_sc_mcu7t5v0__oai21_1
+        2   43.904   gf180mcu_fd_sc_mcu7t5v0__oai22_1
+        1   24.147   gf180mcu_fd_sc_mcu7t5v0__oai31_1
+        3   79.027   gf180mcu_fd_sc_mcu7t5v0__oai32_1
+        2   52.685   gf180mcu_fd_sc_mcu7t5v0__xor2_1
+        2        - submodules
+        1        -   $paramod\carry_chain\N=s32'00000000000000000000000000110010
+        1        -   pulse_gen
+
+   Chip area for module '\tdc': 7784.179200
+     of which used for sequential elements: 4776.755200 (61.36%)
+
+=== tt_um_bbawj_volt_profile ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       57        - wires
+       92        - wire bits
+       36        - public wires
+       71        - public wire bits
+        8        - ports
+       43        - port bits
+       47  1.7E+03 cells
+        3   52.685   gf180mcu_fd_sc_mcu7t5v0__and2_1
+        2   43.904   gf180mcu_fd_sc_mcu7t5v0__and3_1
+        2   35.123   gf180mcu_fd_sc_mcu7t5v0__aoi21_1
+        2   17.562   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+       16 1.19E+03   gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+        1   32.928   gf180mcu_fd_sc_mcu7t5v0__mux2_2
+        1   10.976   gf180mcu_fd_sc_mcu7t5v0__nand2_1
+        2   30.733   gf180mcu_fd_sc_mcu7t5v0__nand3_1
+        1   13.171   gf180mcu_fd_sc_mcu7t5v0__nor2_1
+        3   52.685   gf180mcu_fd_sc_mcu7t5v0__or2_1
+        7   61.466   gf180mcu_fd_sc_mcu7t5v0__tieh
+        2   17.562   gf180mcu_fd_sc_mcu7t5v0__tiel
+        2   57.075   gf180mcu_fd_sc_mcu7t5v0__xnor2_1
+        3   79.027   gf180mcu_fd_sc_mcu7t5v0__xor2_1
+       22        - submodules
+       19        -   inv
+        1        -   tdc
+        2        -   waster_array_sel
+
+   Chip area for module '\tt_um_bbawj_volt_profile': 1699.084800
+     of which used for sequential elements: 1194.188800 (70.28%)
+
+=== waster_array ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        1        - wires
+        1        - wire bits
+        1        - public wires
+        1        - public wire bits
+        1        - ports
+        1        - port bits
+       32        - submodules
+       32        -   ro
+
+   Chip area for module '\waster_array': 0.000000
+     of which used for sequential elements: 0.000000 (-nan%)
+
+=== waster_array_sel ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       24        - wires
+       26        - wire bits
+       12        - public wires
+       14        - public wire bits
+        4        - ports
+        6        - port bits
+       20   772.71 cells
+        2   35.123   gf180mcu_fd_sc_mcu7t5v0__and2_1
+        1   21.952   gf180mcu_fd_sc_mcu7t5v0__and3_1
+        1   13.171   gf180mcu_fd_sc_mcu7t5v0__buf_1
+        2   17.562   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+        8  597.094   gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+        2   21.952   gf180mcu_fd_sc_mcu7t5v0__nand2_1
+        2   26.342   gf180mcu_fd_sc_mcu7t5v0__nor2_1
+        1   21.952   gf180mcu_fd_sc_mcu7t5v0__oai211_1
+        1   17.562   gf180mcu_fd_sc_mcu7t5v0__oai21_1
+        8        - submodules
+        8        -   waster_array
+
+   Chip area for module '\waster_array_sel': 772.710400
+     of which used for sequential elements: 597.094400 (77.27%)
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        |        +-Area including submodules.
+        |        | 
+     2542 3.83E+04 tt_um_bbawj_volt_profile
+        1    8.781 inv
+      235 7.78E+03 tdc
+      150  4500.16   $paramod\carry_chain\N=s32'00000000000000000000000000110010
+        3   85.613   pulse_gen
+       20   772.71 waster_array_sel
+        1   17.562     ro
+        1    8.781       inv
+
+        +----------Count including submodules.
+        |        +-Area including submodules.
+        |        | 
+     6183        - wires
+     6276        - wire bits
+     5868        - public wires
+     5961        - public wire bits
+     4177        - ports
+     4270        - port bits
+        -        - memories
+        -        - memory bits
+        -        - processes
+     2542 3.83E+04 cells
+       50  3622.08   gf180mcu_fd_sc_mcu7t5v0__addf_1
+      522 9.17E+03   gf180mcu_fd_sc_mcu7t5v0__and2_1
+        8  175.616   gf180mcu_fd_sc_mcu7t5v0__and3_1
+        3   72.442   gf180mcu_fd_sc_mcu7t5v0__and4_1
+        1   21.952   gf180mcu_fd_sc_mcu7t5v0__aoi211_1
+        9  158.054   gf180mcu_fd_sc_mcu7t5v0__aoi21_1
+       34 1.04E+03   gf180mcu_fd_sc_mcu7t5v0__aoi222_1
+       16  316.109   gf180mcu_fd_sc_mcu7t5v0__aoi22_1
+        2   26.342   gf180mcu_fd_sc_mcu7t5v0__buf_1
+     1605 1.41E+04   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+        1   63.661   gf180mcu_fd_sc_mcu7t5v0__dffq_1
+       96 7.17E+03   gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+        1   39.514   gf180mcu_fd_sc_mcu7t5v0__dlyb_2
+        2   65.856   gf180mcu_fd_sc_mcu7t5v0__mux2_2
+       38  417.088   gf180mcu_fd_sc_mcu7t5v0__nand2_1
+        5   76.832   gf180mcu_fd_sc_mcu7t5v0__nand3_1
+        1   19.757   gf180mcu_fd_sc_mcu7t5v0__nand4_1
+       12  158.054   gf180mcu_fd_sc_mcu7t5v0__nor2_1
+        4   70.246   gf180mcu_fd_sc_mcu7t5v0__nor3_1
+        1   21.952   gf180mcu_fd_sc_mcu7t5v0__nor4_1
+        3   65.856   gf180mcu_fd_sc_mcu7t5v0__oai211_1
+        3   52.685   gf180mcu_fd_sc_mcu7t5v0__oai21_1
+        2   43.904   gf180mcu_fd_sc_mcu7t5v0__oai22_1
+        1   24.147   gf180mcu_fd_sc_mcu7t5v0__oai31_1
+        3   79.027   gf180mcu_fd_sc_mcu7t5v0__oai32_1
+        3   52.685   gf180mcu_fd_sc_mcu7t5v0__or2_1
+       57  500.506   gf180mcu_fd_sc_mcu7t5v0__tieh
+       52  456.602   gf180mcu_fd_sc_mcu7t5v0__tiel
+        2   57.075   gf180mcu_fd_sc_mcu7t5v0__xnor2_1
+        5  131.712   gf180mcu_fd_sc_mcu7t5v0__xor2_1
+       22 3.66E+04 submodules
+       19 1.37E+04   inv
+        1 1.24E+04   tdc
+        2  2.4E+04   waster_array_sel
+
+   Chip area for top module '\tt_um_bbawj_volt_profile': 38260.140800
+     of which used for sequential elements: 7228.793600 (18.89%)
+
