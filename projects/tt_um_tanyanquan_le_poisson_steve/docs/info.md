@@ -33,7 +33,7 @@ The seven-segment digit shows notes and animation masks only in normal mode. In 
 
 The player uses one **16 MHz** clock and one audio pin. Slot 0 plays the eight-bar vocal melody of Tomo’s *Le Poisson Steve* from on-chip ROM. It begins on E4 with no opening rest. D4 is tied across bars 4 and 5. The chip plays the lead alone. Cue it against a separate backing track if desired.
 
-Holding S1 adds a closing rest to slot 0. At normal tempo each pass lasts 21.18096 seconds (16 seconds of melody and 5.18096 seconds of silence). At double tempo it lasts 10.59048 seconds (8 seconds of melody and 2.59048 seconds of silence). If S1 is low when the melody ends, the player skips the closing rest. During the rest the digit is blank. Lower S1 to return to idle immediately, then raise it to cue another song. Rests within the melody and flash slots keep their own timing.
+Holding S1 adds a closing rest to slot 0. At normal tempo each pass lasts 21.18096 seconds (16 seconds of melody and 5.18096 seconds of silence). At double tempo it lasts 10.59048 seconds (8 seconds of melody and 2.59048 seconds of silence). For one pass, lower S1 during the melody. If S1 is low when the last note ends or goes low during the closing rest, the player replaces the remaining pause with a 10.24 ms release check. Each bounce high restarts the check. The digit stays blank. Allow at least 11 ms with S1 low after the last note and any bounce before raising S1 again. Rests within the melody and flash slots keep their own timing.
 
 An optional Tiny Tapeout QSPI Pmod supplies scores and recordings in slots 1–63. Slot N starts at byte N × 262144. Slot 0 never accesses flash. The player issues one mode-0 SPI read (command `0x03` and a 24-bit address), then fetches each 32-bit record while the previous one plays. SCK runs at 8 MHz and pauses low between reads. The next word takes 64 project clocks, leaving 16 clocks before even the shortest frame ends.
 
@@ -45,23 +45,26 @@ An optional Tiny Tapeout QSPI Pmod supplies scores and recordings in slots 1–6
 
 Lower S1 during playback for a single pass. Leaving S1 high repeats the built-in melody, flash score or PWM clip. The chip samples slot and speed at the start of each pass. A change during playback takes effect on the next pass. Reset stops playback and requires a fresh low-to-high transition.
 
-The two-stage synchronizer passes switch bounce, so use a clean edge for short clips or empty slots. The seven-segment digit shows the written note letter, blanks on rests and idle, and shows A or an embedded animation for PWM.
+Only the closing rest of slot 0 filters release bounce. Use a clean edge for short clips or empty slots. The seven-segment digit shows the written note letter, blanks on rests and idle, and shows A or an embedded animation for PWM.
 
 ### Flash records
 
-Each record is a big-endian four-byte word. Legacy PWM uses letter A, duration 1 and width 0–160. Animated PWM uses duration 1 and bit 24 set. The score packer reserves duration 1. A note or rest lasts 2–65,534 units, up to 10.48544 seconds at normal speed.
+Each flash record is a big-endian four-byte word. The low 16 bits select the format. Duration 1 always plays a single PWM frame. A note or rest lasts 2–65,534 units, up to 10.48544 seconds at normal speed.
 
-| Bits | Square-wave score | Legacy PWM |
+| Bits | Square-wave score | PWM |
 | --- | --- | --- |
-| 31–29 | 0 for a rest, 1–7 for A–G | 1 |
-| 28–16 | Half-period in µs, 0 for a rest | High time in 62.5 ns clocks |
-| 15–0 | Duration in units of 160 µs or 80 µs | 1 frame |
+| 31–25 | Letter in 31–29, upper four pitch bits in 28–25 | Segment mask G through A (bit 25 lights A) |
+| 24 | Pitch bit 8 | Reserved, encoder writes 1 and player ignores it |
+| 23–16 | Low eight pitch bits | High time in 62.5 ns clocks |
+| 15–0 | Duration in units of 160 µs or 80 µs | 1 |
 
-For animated PWM, bits 31–25 directly drive segments G through A (bit 25 lights A), bit 24 is 1, bits 23–16 hold the pulse width and bits 15–0 are 1. Pack a frame as `(mask << 25) | (1 << 24) | (width << 16) | 1`. All 128 masks work, including blank. For example, `81 28 00 01` lights only G at 200 kHz silence. The player holds the mask until the next frame. Bit 24 remains part of the pitch for multi-unit notes. Use `--display linear` for an LED row or choose `mouth`, `vu`, `spinner` or `blank` with the WAV encoder. Only the default `letter` format works on earlier players.
+For scores, letter 0 means rest and 1–7 mean A–G. Bits 28–16 give the full 13-bit half-period in µs. Use zero for a rest.
+
+Pack a PWM frame as `(mask << 25) | (1 << 24) | (width << 16) | 1`. All 128 masks work, including blank. The default letter A uses mask `0x77`. For example, `81 28 00 01` lights only G at 200 kHz silence. The player holds the mask until the next frame. Use `--display linear` for an LED row or choose `mouth`, `vu`, `spinner` or `blank` with the WAV encoder.
 
 A four-bit counter advances the melody timers every 16 clocks. Pitch and duration are independent. The opening E4, `A5 ED 0C 35`, toggles every 1,517 µs for 500 ms at normal tempo or 250 ms at double tempo. Db4 and C#4 share a pitch and display d and C respectively.
 
-PWM drives the pin high for the encoded width, then low for the rest of the frame. Use widths 0–80 at 200 kHz (5 µs) or 0–160 at 100 kHz (10 µs). Idle and score rests drive low. Recorded silence uses 50% duty. At 200 kHz, `20 28 00 01` gives silence and `20 00 00 01` holds the pin low for one frame.
+PWM drives the pin high for the encoded width, then low for the rest of the frame. Use widths 0–80 at 200 kHz (5 µs) or 0–160 at 100 kHz (10 µs). Idle and score rests drive low. Recorded silence uses 50% duty. At 200 kHz, `EF 28 00 01` gives silence and `EF 00 00 01` holds the pin low for one frame.
 
 Terminate every stream with `00 00 00 00`. Slots set only the starting address. Reads continue into adjacent slots and can wrap around flash. A zero duration ends the pass. If at least one event played and S1 is still high, the player starts a new pass. Flash playback has a short gap for the new SPI command and first record. An immediate stop, duration 65,535 (including erased flash), or a sounding score note with a zero half-period leaves the player idle until another cue. Zero-width PWM is valid.
 
