@@ -1,0 +1,60 @@
+# Tiny Tapeout project information
+project:
+  title:        "eso-cordic"      # Project title
+  author:       "ninjamar"      # Your name
+  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  description:  "Small esoteric CPU with CORDIC alu"      # One line description of what your project does
+  language:     "SystemVerilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
+  clock_hz:     10000000      # Clock frequency in Hz (or 0 if not applicable)
+
+  # How many tiles your design occupies? A single tile is about 340x160 uM.
+  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 3x4 or 4x4
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_eso_cordic"
+
+  # List your project's source files here.
+  # Source files must be in ./src and you must list each source file separately, one per line.
+  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  # SystemVerilog is read natively (USE_SLANG in src/config.json). top.sv must
+  # stay first: the port check parses only the first file when it can.
+  source_files:
+    - "top.sv"
+    - "cpu.sv"
+    - "io.sv"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+pinout:
+  # Inputs
+  ui[0]: "MODE_PMOD (latched in reset)"
+  ui[1]: "MODE_ADDR24 (latched in reset)"
+  ui[2]: "MODE_HS_EN (latched in reset)"
+  ui[3]: "HS_ACK"
+  ui[4]: ""
+  ui[5]: ""
+  ui[6]: ""
+  ui[7]: ""
+
+  # Outputs
+  uo[0]: "PC[0]"
+  uo[1]: "PC[1]"
+  uo[2]: "PC[2]"
+  uo[3]: "PC[3]"
+  uo[4]: "PC[4]"
+  uo[5]: "STATE[0]"
+  uo[6]: "STATE[1]"
+  uo[7]: "STATE[2]"
+
+  # Bidirectional pins
+  uio[0]: "MOSI / PMOD: CS0 flash (high)"
+  uio[1]: "SCK / PMOD: MOSI"
+  uio[2]: "CS_N / PMOD: MISO"
+  uio[3]: "MISO / PMOD: SCK"
+  uio[4]: "PMOD: SD2 (high)"
+  uio[5]: "PMOD: SD3 (high)"
+  uio[6]: "PMOD: CS1 RAM A"
+  uio[7]: "PMOD: CS2 RAM B (high)"
+
+# Do not change!
+yaml_version: 6
