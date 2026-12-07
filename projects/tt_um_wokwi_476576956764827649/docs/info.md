@@ -9,12 +9,12 @@ You can also include images in this folder and reference them in the markdown. E
 
 ## How it works
 
-Explain how your project works
+This project is a very simple puzzle, with its main aim to light up **only** the dot on the 7 segment display.
 
 ## How to test
 
-Explain how to use your project
+Play around the 8 inputs and try different configurations! Can you find all configurations that would cause only the dot to light up? 
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+7 segment display
