@@ -1,0 +1,56 @@
+# Tiny Tapeout project information
+project:
+  title:        "Fractional-N PLL 300MHz-1.25GHz"      # Project title
+  author:       "Hackin7"      # Your name
+  discord:      "Hackin7"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  description:  "Fractional-N PLL (MASH-1-1-1 SDM, /2/3 prescaler, analog CP+VCO with /2) with 4 phase-controlled clock outputs, I2C control, frequency counter and lock detect"      # One line description of what your project does
+  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
+  clock_hz:     25000000       # Clock frequency in Hz (or 0 if not applicable)
+
+  # How many tiles your design occupies? A single tile is about 340x160 uM.
+  tiles: "1x2"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 3x4 or 4x4
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_hackin7_tapeouthackathon"
+
+  # List your project's source files here.
+  # Source files must be in ./src and you must list each source file separately, one per line.
+  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  source_files:
+    - "project.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+pinout:
+  # Inputs
+  ui[0]: "N_INT[0] (pin mode)"
+  ui[1]: "N_INT[1] (pin mode)"
+  ui[2]: "N_INT[2] (pin mode)"
+  ui[3]: "N_INT[3] (pin mode)"
+  ui[4]: "N_INT[4] (pin mode)"
+  ui[5]: "N_INT[5] (pin mode)"
+  ui[6]: "I2C address A0 (0x30 | A1 A0)"
+  ui[7]: "I2C address A1"
+
+  # Outputs
+  uo[0]: "CH0 (f_vco / 2^(K+1))"
+  uo[1]: "LOCK"
+  uo[2]: "FB_MON (feedback / 2) or CH1 (MULTI_OUT)"
+  uo[3]: "CK_MON (f_vco / 1024) or CH2 (MULTI_OUT)"
+  uo[4]: "REF_MON (f_ref / 2) or CH3 (MULTI_OUT)"
+  uo[5]: "I2C_MODE (register config active)"
+  uo[6]: "FCNT_VALID"
+  uo[7]: "FCNT_TICK (toggles every gate window)"
+
+  # Bidirectional pins
+  uio[0]: "SDA (I2C, open drain, addr 0x30-0x33)"
+  uio[1]: "SCL (I2C)"
+  uio[2]: "ICP[1] (pin mode)"
+  uio[3]: "ICP[2] (pin mode)"
+  uio[4]: "CH0 K[0] (pin mode)"
+  uio[5]: "CH0 K[1] (pin mode)"
+  uio[6]: "CH0 K[2] (pin mode)"
+  uio[7]: ""
+
+# Do not change!
+yaml_version: 6
