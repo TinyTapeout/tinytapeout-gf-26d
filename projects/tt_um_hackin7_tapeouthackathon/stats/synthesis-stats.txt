@@ -1,57 +1,58 @@
-141. Printing statistics.
+146. Printing statistics.
 
 === tt_um_hackin7_tapeouthackathon ===
 
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-     1154        - wires
-     1189        - wire bits
-      290        - public wires
-      325        - public wire bits
+     1229        - wires
+     1264        - wire bits
+      245        - public wires
+      280        - public wire bits
         8        - ports
        43        - port bits
-     1163 3.17E+04 cells
-       51  895.642   gf180mcu_fd_sc_mcu7t5v0__and2_1
-       30   658.56   gf180mcu_fd_sc_mcu7t5v0__and3_1
+     1236 3.29E+04 cells
+       21  368.794   gf180mcu_fd_sc_mcu7t5v0__and2_1
+       14  307.328   gf180mcu_fd_sc_mcu7t5v0__and3_1
         6  144.883   gf180mcu_fd_sc_mcu7t5v0__and4_1
-       10   219.52   gf180mcu_fd_sc_mcu7t5v0__aoi211_1
+       19  417.088   gf180mcu_fd_sc_mcu7t5v0__aoi211_1
        42  737.587   gf180mcu_fd_sc_mcu7t5v0__aoi21_1
-       12  289.766   gf180mcu_fd_sc_mcu7t5v0__aoi221_1
-       11  338.061   gf180mcu_fd_sc_mcu7t5v0__aoi222_1
-       56 1.11E+03   gf180mcu_fd_sc_mcu7t5v0__aoi22_1
-        5   65.856   gf180mcu_fd_sc_mcu7t5v0__buf_1
-       68  597.094   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
-       53 3.37E+03   gf180mcu_fd_sc_mcu7t5v0__dffq_1
-      134    1E+04   gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
-       22 1.74E+03   gf180mcu_fd_sc_mcu7t5v0__dffsnq_1
-       46 1.51E+03   gf180mcu_fd_sc_mcu7t5v0__mux2_2
-      200   2195.2   gf180mcu_fd_sc_mcu7t5v0__nand2_1
-       28  430.259   gf180mcu_fd_sc_mcu7t5v0__nand3_1
-       14  276.595   gf180mcu_fd_sc_mcu7t5v0__nand4_1
-       61  803.443   gf180mcu_fd_sc_mcu7t5v0__nor2_1
-       22  386.355   gf180mcu_fd_sc_mcu7t5v0__nor3_1
+       13  313.914   gf180mcu_fd_sc_mcu7t5v0__aoi221_1
+        7   215.13   gf180mcu_fd_sc_mcu7t5v0__aoi222_1
+       69 1.36E+03   gf180mcu_fd_sc_mcu7t5v0__aoi22_1
+        3   39.514   gf180mcu_fd_sc_mcu7t5v0__buf_1
+       96  842.957   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+       48 3.06E+03   gf180mcu_fd_sc_mcu7t5v0__dffq_1
+      148  1.1E+04   gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+       25  1975.68   gf180mcu_fd_sc_mcu7t5v0__dffsnq_1
+       15   493.92   gf180mcu_fd_sc_mcu7t5v0__mux2_2
+      201 2.21E+03   gf180mcu_fd_sc_mcu7t5v0__nand2_1
+       66 1.01E+03   gf180mcu_fd_sc_mcu7t5v0__nand3_1
+       23  454.406   gf180mcu_fd_sc_mcu7t5v0__nand4_1
+       89 1.17E+03   gf180mcu_fd_sc_mcu7t5v0__nor2_1
+       25   439.04   gf180mcu_fd_sc_mcu7t5v0__nor3_1
         3   65.856   gf180mcu_fd_sc_mcu7t5v0__nor4_1
-       14  307.328   gf180mcu_fd_sc_mcu7t5v0__oai211_1
-      137 2.41E+03   gf180mcu_fd_sc_mcu7t5v0__oai21_1
-       16  351.232   gf180mcu_fd_sc_mcu7t5v0__oai22_1
-        6  144.883   gf180mcu_fd_sc_mcu7t5v0__oai31_1
-        6  158.054   gf180mcu_fd_sc_mcu7t5v0__oai32_1
-        3   98.784   gf180mcu_fd_sc_mcu7t5v0__oai33_1
-       17  298.547   gf180mcu_fd_sc_mcu7t5v0__or2_1
+       25    548.8   gf180mcu_fd_sc_mcu7t5v0__oai211_1
+      138 2.42E+03   gf180mcu_fd_sc_mcu7t5v0__oai21_1
+        2   52.685   gf180mcu_fd_sc_mcu7t5v0__oai221_1
+       21  460.992   gf180mcu_fd_sc_mcu7t5v0__oai22_1
+       11  265.619   gf180mcu_fd_sc_mcu7t5v0__oai31_1
+        1   26.342   gf180mcu_fd_sc_mcu7t5v0__oai32_1
+        1   32.928   gf180mcu_fd_sc_mcu7t5v0__oai33_1
+       11  193.178   gf180mcu_fd_sc_mcu7t5v0__or2_1
         5   109.76   gf180mcu_fd_sc_mcu7t5v0__or3_1
         2   52.685   gf180mcu_fd_sc_mcu7t5v0__or4_1
         1    8.781   gf180mcu_fd_sc_mcu7t5v0__tieh
        15  131.712   gf180mcu_fd_sc_mcu7t5v0__tiel
-       12  342.451   gf180mcu_fd_sc_mcu7t5v0__xnor2_1
-       52 1.37E+03   gf180mcu_fd_sc_mcu7t5v0__xor2_1
-        1    50.49   gf180mcu_fd_sc_mcu7t5v0__xor3_1
+       14  399.526   gf180mcu_fd_sc_mcu7t5v0__xnor2_1
+       50  1317.12   gf180mcu_fd_sc_mcu7t5v0__xor2_1
+        4  201.958   gf180mcu_fd_sc_mcu7t5v0__xor3_1
         1        -   hackin7_pll_analog
         1        -   hackin7_pll_dig
 
    Area for cell type \hackin7_pll_analog is unknown!
    Area for cell type \hackin7_pll_dig is unknown!
 
-   Chip area for module '\tt_um_hackin7_tapeouthackathon': 31670.150400
-     of which used for sequential elements: 15113.952000 (47.72%)
+   Chip area for module '\tt_um_hackin7_tapeouthackathon': 32899.462400
+     of which used for sequential elements: 16077.644800 (48.87%)
 
