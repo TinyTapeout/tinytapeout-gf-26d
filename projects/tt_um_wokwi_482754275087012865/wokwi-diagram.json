@@ -1,0 +1,933 @@
+{
+  "version": 1,
+  "author": "Sequence lock example",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-dip-switch-8",
+      "id": "sw1",
+      "left": -94.5,
+      "top": -176.5,
+      "attrs": {},
+      "rotate": 90
+    },
+    {
+      "type": "wokwi-clock-generator",
+      "id": "clock1",
+      "left": -115.2,
+      "top": -355.2,
+      "attrs": {
+        "frequency": "1"
+      }
+    },
+    {
+      "type": "wokwi-gnd",
+      "id": "pwr2",
+      "left": 1265.8,
+      "top": -76.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-vcc",
+      "id": "pwr1",
+      "left": -115.2,
+      "top": -229.64,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-7segment",
+      "id": "sevseg1",
+      "left": 1252.28,
+      "top": -183.24,
+      "attrs": {
+        "common": "cathode"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw2",
+      "left": -35.3,
+      "top": -370,
+      "attrs": {
+        "value": "1"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "left": 19.2,
+      "top": -349,
+      "attrs": {
+        "color": "grey",
+        "label": "Step",
+        "bounce": "0",
+        "key": "s"
+      }
+    },
+    {
+      "type": "wokwi-vcc",
+      "id": "pwr3",
+      "left": 105.6,
+      "top": -373.64,
+      "attrs": {}
+    },
+    {
+      "type": "board-tt-block-input",
+      "id": "ttin",
+      "left": 4.8,
+      "top": -228.13,
+      "attrs": {
+        "verilogRole": "input"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "left": -134.4,
+      "top": -301,
+      "attrs": {
+        "color": "grey",
+        "label": "RESET",
+        "bounce": "0",
+        "key": "r"
+      }
+    },
+    {
+      "type": "wokwi-gnd",
+      "id": "gnd1",
+      "left": -163.8,
+      "top": -259.2,
+      "attrs": {}
+    },
+    {
+      "type": "board-tt-block-output",
+      "id": "ttout",
+      "left": 1060,
+      "top": -208.93,
+      "attrs": {
+        "verilogRole": "output"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "left": -211.2,
+      "top": -293.65,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-vcc",
+      "id": "pwr5",
+      "left": -230.4,
+      "top": -325.64,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text1",
+      "left": -144,
+      "top": -96,
+      "attrs": {
+        "text": "Use only switches 1 and 2"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text2",
+      "left": 38.4,
+      "top": -288,
+      "attrs": {
+        "text": "Step = ENTER (manual mode)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text3",
+      "left": -230.4,
+      "top": -432,
+      "attrs": {
+        "text": "1. Simulate with the green \u25b6 button"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text5",
+      "left": 1074.4,
+      "top": -268.8,
+      "attrs": {
+        "text": "L = locked / U = unlocked"
+      }
+    },
+    {
+      "type": "wokwi-gate-not",
+      "id": "na",
+      "left": 200,
+      "top": -260,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-not",
+      "id": "nb",
+      "left": 200,
+      "top": -190,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-not",
+      "id": "ready",
+      "left": 480,
+      "top": 210,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-not",
+      "id": "reset_inv",
+      "left": 150,
+      "top": 110,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "m2",
+      "left": 350,
+      "top": -260,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "m1",
+      "left": 350,
+      "top": -110,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "m3",
+      "left": 350,
+      "top": 40,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "d1_gate",
+      "left": 540,
+      "top": -260,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "d2_gate",
+      "left": 540,
+      "top": -110,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "hit",
+      "left": 540,
+      "top": 40,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "busy1",
+      "left": 220,
+      "top": 210,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "busy2",
+      "left": 350,
+      "top": 210,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "hold",
+      "left": 690,
+      "top": 40,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-dr",
+      "id": "ff1",
+      "left": 690,
+      "top": -270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-dr",
+      "id": "ff2",
+      "left": 690,
+      "top": -120,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-dr",
+      "id": "ff3",
+      "left": 830,
+      "top": 30,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-vcc",
+      "id": "logic_vcc",
+      "left": 990,
+      "top": -170,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gnd",
+      "id": "logic_gnd",
+      "left": 990,
+      "top": -50,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "title_new",
+      "left": 250,
+      "top": -420,
+      "attrs": {
+        "text": "SEQUENCE LOCK: 2 \u2192 1 \u2192 3"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lab_ff1",
+      "left": 690,
+      "top": -310,
+      "attrs": {
+        "text": "First entry correct"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lab_ff2",
+      "left": 690,
+      "top": -160,
+      "attrs": {
+        "text": "First two correct"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lab_ff3",
+      "left": 820,
+      "top": -10,
+      "attrs": {
+        "text": "Unlocked"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lab_idle",
+      "left": 220,
+      "top": 170,
+      "attrs": {
+        "text": "Clear progress on a wrong entry"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "pwr1:VCC",
+      "sw1:1a",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "sw1:1b",
+      "ttin:EXTIN0",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "pwr1:VCC",
+      "sw1:2a",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "sw1:2b",
+      "ttin:EXTIN1",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "pwr1:VCC",
+      "sw1:3a",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "sw1:3b",
+      "ttin:EXTIN2",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "pwr1:VCC",
+      "sw1:4a",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "sw1:4b",
+      "ttin:EXTIN3",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "pwr1:VCC",
+      "sw1:5a",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "sw1:5b",
+      "ttin:EXTIN4",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "pwr1:VCC",
+      "sw1:6a",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "sw1:6b",
+      "ttin:EXTIN5",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "pwr1:VCC",
+      "sw1:7a",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "sw1:7b",
+      "ttin:EXTIN6",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "pwr1:VCC",
+      "sw1:8a",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "sw1:8b",
+      "ttin:EXTIN7",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ttout:EXTOUT0",
+      "sevseg1:A",
+      "green",
+      [
+        "h21.01",
+        "v-28.8",
+        "h96"
+      ]
+    ],
+    [
+      "ttout:EXTOUT1",
+      "sevseg1:B",
+      "green",
+      [
+        "h11.41",
+        "v-48",
+        "h122.99",
+        "v41.34"
+      ]
+    ],
+    [
+      "ttout:EXTOUT2",
+      "sevseg1:C",
+      "green",
+      [
+        "h30.61",
+        "v-38.4",
+        "h115.2",
+        "v105.6",
+        "h-28.8"
+      ]
+    ],
+    [
+      "ttout:EXTOUT3",
+      "sevseg1:D",
+      "green",
+      [
+        "h57.6",
+        "v57.6",
+        "h48"
+      ]
+    ],
+    [
+      "ttout:EXTOUT4",
+      "sevseg1:E",
+      "green",
+      [
+        "h48",
+        "v38.4",
+        "h48"
+      ]
+    ],
+    [
+      "ttout:EXTOUT5",
+      "sevseg1:F",
+      "green",
+      [
+        "h69.01",
+        "v-57.6",
+        "h28.8"
+      ]
+    ],
+    [
+      "ttout:EXTOUT6",
+      "sevseg1:G",
+      "green",
+      [
+        "h78.61",
+        "v-57.6"
+      ]
+    ],
+    [
+      "ttout:EXTOUT7",
+      "sevseg1:DP",
+      "green",
+      [
+        "v28.8",
+        "h136.21"
+      ]
+    ],
+    [
+      "pwr2:GND",
+      "sevseg1:COM.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "sw2:1",
+      "clock1:CLK",
+      "blue",
+      [
+        "h-19.2",
+        "v-57.6"
+      ]
+    ],
+    [
+      "sw2:2",
+      "ttin:EXTCLK",
+      "blue",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "btn1:1.l",
+      "sw2:3",
+      "blue",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "pwr3:VCC",
+      "btn1:2.r",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "btn2:2.l",
+      "gnd1:GND",
+      "black",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ttin:EXTRST_N",
+      "btn2:1.r",
+      "orange",
+      [
+        "h-38.4",
+        "v-96"
+      ]
+    ],
+    [
+      "btn2:1.l",
+      "r2:2",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "pwr5:VCC",
+      "r2:1",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "ttin:IN1",
+      "na:IN",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ttin:IN0",
+      "nb:IN",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ttin:IN1",
+      "m2:A",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "nb:OUT",
+      "m2:B",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "na:OUT",
+      "m1:A",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ttin:IN0",
+      "m1:B",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ttin:IN1",
+      "m3:A",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ttin:IN0",
+      "m3:B",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "m2:OUT",
+      "d1_gate:A",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ready:OUT",
+      "d1_gate:B",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ff1:Q",
+      "d2_gate:A",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "m1:OUT",
+      "d2_gate:B",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ff2:Q",
+      "hit:A",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "m3:OUT",
+      "hit:B",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "hit:OUT",
+      "hold:A",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ff3:Q",
+      "hold:B",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "hold:OUT",
+      "ff3:D",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "d1_gate:OUT",
+      "ff1:D",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "d2_gate:OUT",
+      "ff2:D",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ff1:Q",
+      "busy1:A",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ff2:Q",
+      "busy1:B",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "busy1:OUT",
+      "busy2:A",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ff3:Q",
+      "busy2:B",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "busy2:OUT",
+      "ready:IN",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ttin:RST_N",
+      "reset_inv:IN",
+      "orange",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ttin:CLK",
+      "ff1:CLK",
+      "blue",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "reset_inv:OUT",
+      "ff1:R",
+      "orange",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ttin:CLK",
+      "ff2:CLK",
+      "blue",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "reset_inv:OUT",
+      "ff2:R",
+      "orange",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ttin:CLK",
+      "ff3:CLK",
+      "blue",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "reset_inv:OUT",
+      "ff3:R",
+      "orange",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "logic_gnd:GND",
+      "ttout:OUT0",
+      "black",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "logic_gnd:GND",
+      "ttout:OUT6",
+      "black",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "logic_gnd:GND",
+      "ttout:OUT7",
+      "black",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "logic_vcc:VCC",
+      "ttout:OUT3",
+      "red",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "logic_vcc:VCC",
+      "ttout:OUT4",
+      "red",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "logic_vcc:VCC",
+      "ttout:OUT5",
+      "red",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ff3:Q",
+      "ttout:OUT1",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "ff3:Q",
+      "ttout:OUT2",
+      "green",
+      [
+        "h0"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}
